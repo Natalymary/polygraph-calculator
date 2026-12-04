@@ -13,19 +13,21 @@
         .btn-primary:hover { background-color: #0b5ed7; }
         .alert-warning-custom { background-color: #fff3cd; border-color: #ffe69c; color: #664d03; border-radius: 8px; padding: 12px 16px; font-size: 0.95rem; margin-top: 12px; }
         .alert-danger-custom { background-color: #f8d7da; border-color: #f5c2c7; color: #842029; border-radius: 8px; padding: 12px 16px; font-size: 0.95rem; margin-top: 12px; }
-        .table-spec th { background-color: #f1f5f9; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; }
-        .table-spec td { vertical-align: middle; font-size: 0.92rem; }
+        .alert-info-custom { background-color: #cff4fc; border-color: #b6effb; color: #055160; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; margin-top: 8px; }
+        .table-spec th { background-color: #f1f5f9; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; }
+        .table-spec td { vertical-align: middle; font-size: 0.95rem; }
+        .badge-tariff { background-color: #e2e8f0; color: #334155; font-weight: 500; }
         .spec-copy-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; font-family: monospace; font-size: 0.88rem; white-space: pre-wrap; max-height: 350px; overflow-y: auto; }
     </style>
 </head>
 <body class="py-4">
-<div class="container" style="max-width: 1100px;">
+<div class="container" style="max-width: 1050px;">
 
     <!-- Header -->
     <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
         <div>
             <h3 class="fw-bold mb-1">Калькулятор поліграфічної продукції</h3>
-            <p class="text-muted mb-0">Розрахунок вартості замовлень та формування специфікацій за Договором № 3463</p>
+            <p class="text-muted mb-0">Розрахунок вартості замовлень та формування специфікацій (Договір № 3463)</p>
         </div>
         <span class="badge bg-primary px-3 py-2 fs-6">Договір № 3463</span>
     </div>
@@ -47,8 +49,8 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label fw-medium">Формат виробу</label>
-                        <select id="format" class="form-select" onchange="updatePaperOptions()">
-                            <option value="A5" selected>А5 (148 × 210 мм)</option>
+                        <select id="format" class="form-select" onchange="updateOptions()">
+                            <option value="A5">А5 (148 × 210 мм)</option>
                             <option value="A4">А4 (210 × 297 мм)</option>
                         </select>
                     </div>
@@ -59,15 +61,15 @@
                     <div class="fw-bold mb-2 text-dark">1. Обкладинка (Картон 200 г/м²)</div>
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label small text-muted">Щільність та матеріал картону</label>
+                            <label class="form-label small text-muted">Щільність картону</label>
                             <input type="text" class="form-control" value="крейдований картон 200 г/м²" disabled readonly>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-medium">Оздоблення обкладинки</label>
                             <select id="coverFinish" class="form-select" onchange="calculateItem()">
-                                <option value="none">без ламінації (поз. 1.1 / 1.4)</option>
-                                <option value="matt" selected>матова ламінація (поз. 1.2 / 1.5)</option>
-                                <option value="gloss">глянцева ламінація (поз. 1.3 / 1.6)</option>
+                                <option value="none">без ламінації (поз. 1.1/1.4)</option>
+                                <option value="matt" selected>матова ламінація (поз. 1.2/1.5)</option>
+                                <option value="gloss">глянцева ламінація (поз. 1.3/1.6)</option>
                             </select>
                         </div>
                     </div>
@@ -75,26 +77,27 @@
 
                 <!-- 3. Внутрішній блок -->
                 <div class="p-3 bg-light rounded-3 mb-3 border">
-                    <div class="fw-bold mb-2 text-dark">2. Внутрішній блок (Розділ 2 специфікації)</div>
+                    <div class="fw-bold mb-2 text-dark">2. Внутрішній блок</div>
                     <div class="row g-3">
                         <div class="col-md-4">
+                            <label class="form-label small fw-medium">Тип та щільність паперу</label>
+                            <select id="blockPaper" class="form-select" onchange="onPaperChange()">
+                                <!-- Dynamic options based on format -->
+                            </select>
+                        </div>
+                        <div class="col-md-4">
                             <label class="form-label small fw-medium">Кольоровість друку</label>
-                            <select id="blockColor" class="form-select" onchange="updatePaperOptions()">
-                                <option value="4+4" selected>4+4 (повноколірний двосторонній)</option>
-                                <option value="1+1">1+1 (чорно-білий / одноколірний)</option>
+                            <select id="blockColor" class="form-select" onchange="calculateItem()">
+                                <option value="4+4" id="optColor4" selected>4+4 (повноколірний двосторонній)</option>
+                                <option value="1+1" id="optColor1">1+1 (одноколірний / чорно-білий)</option>
                             </select>
                         </div>
-                        <div class="col-md-5">
-                            <label class="form-label small fw-medium">Тип та щільність паперу (Розділ 2)</label>
-                            <select id="blockPaperKey" class="form-select" onchange="calculateItem()">
-                                <!-- Dynamic options based on format and color -->
-                            </select>
-                        </div>
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <label class="form-label small fw-medium">Кількість сторінок блоку</label>
                             <input type="number" id="pageCount" class="form-control" value="32" min="4" step="2" onchange="calculateItem()" oninput="calculateItem()">
                         </div>
                     </div>
+                    <div id="paperRuleNotice"></div>
                 </div>
 
                 <!-- 4. Скріплення та тираж -->
@@ -105,7 +108,7 @@
                             <label class="form-label small fw-medium">Спосіб скріплення</label>
                             <select id="binding" class="form-select" onchange="calculateItem()">
                                 <option value="staple" selected>2 металеві скоби (поз. 3.1)</option>
-                                <option value="kbs">клейове безшвейне скріплення / КБС (поз. 3.2)</option>
+                                <option value="kbs">клейове безшвейне скріплення (КБС, поз. 3.2)</option>
                                 <option value="spring_metal">металева пружина (поз. 3.3)</option>
                                 <option value="spring_plastic">пластикова пружина (поз. 3.4)</option>
                             </select>
@@ -156,14 +159,14 @@
                 <table class="table table-hover table-spec mb-0" id="specTable">
                     <thead>
                         <tr>
-                            <th style="width: 4%;">№</th>
-                            <th style="width: 24%;">Найменування позиції / Специфікація</th>
-                            <th style="width: 36%;">Повна інформація та розрахунок за 1 прим.</th>
-                            <th style="width: 7%; text-align: center;">Од. вим.</th>
-                            <th style="width: 9%; text-align: right;">Кількість</th>
-                            <th style="width: 10%; text-align: right;">Ціна за од.</th>
-                            <th style="width: 10%; text-align: right;">Загальна сума</th>
-                            <th style="width: 4%;"></th>
+                            <th style="width: 5%;">№</th>
+                            <th style="width: 25%;">Назва позиції / ДК</th>
+                            <th style="width: 35%;">Повна інформація та розрахунок за 1 прим.</th>
+                            <th style="width: 8%; text-align: center;">Од. вим.</th>
+                            <th style="width: 10%; text-align: right;">Кількість</th>
+                            <th style="width: 12%; text-align: right;">Ціна за од.</th>
+                            <th style="width: 13%; text-align: right;">Загальна сума</th>
+                            <th style="width: 5%;"></th>
                         </tr>
                     </thead>
                     <tbody id="specTableBody">
@@ -184,7 +187,7 @@
             </div>
         </div>
         <div class="card-footer p-3 bg-light d-flex align-items-center justify-content-between">
-            <span class="text-muted small">Специфікація сформована згідно з одиничними розцінками Договору № 3463</span>
+            <span class="text-muted small">Дані підготовлено для копіювання в заявку на закупівлю</span>
             <button class="btn btn-success" id="btnCopy" onclick="copySpecification()" disabled>
                 📋 Скопіювати специфікацію для заявки на закупівлю
             </button>
@@ -200,7 +203,7 @@
 </div>
 
 <script>
-// Official Price tables according to Contract 3463
+// Price tables according to Contract 3463
 const TARIFFS = {
     cover: {
         A5: { none: [15.0, 12.0, 10.8, 9.6, 9.6, 6.72], matt: [18.0, 15.0, 13.8, 12.6, 12.6, 7.80], gloss: [18.0, 15.0, 13.8, 12.6, 12.6, 7.80] },
@@ -212,23 +215,23 @@ const TARIFFS = {
         spring_metal: [10.20, 10.20, 9.00, 9.00, 8.76, 8.76],
         spring_plastic: [10.20, 10.20, 9.00, 9.00, 8.76, 8.76]
     },
-    // Section 2: Inner block price per 1 page (1-49, 50-99, 100-299, 300-499, 500-999, >=1000)
     block: {
-        // A5 options
-        '2.1': { label: 'поз. 2.1: крейдований 80 г/м², 1+1 (ч/б)', format: 'A5', color: '1+1', paper: 'крейдований 80 г/м²', weight: 80, rates: [0.90, 0.90, 0.84, 0.60, 0.42, 0.30] },
-        '2.2': { label: 'поз. 2.2: крейдований 80 г/м², 4+4 (колір)', format: 'A5', color: '4+4', paper: 'крейдований 80 г/м²', weight: 80, rates: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72] },
-        '2.3': { label: 'поз. 2.3: офсетний 80 г/м², 4+4 (колір)', format: 'A5', color: '4+4', paper: 'офсетний 80 г/м²', weight: 80, rates: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72] },
-        '2.4': { label: 'поз. 2.4: крейдований 100 г/м², 1+1 (ч/б)', format: 'A5', color: '1+1', paper: 'крейдований 100 г/м²', weight: 100, rates: [0.90, 0.90, 0.84, 0.60, 0.43, 0.32] },
-        '2.5': { label: 'поз. 2.5: крейдований 100 г/м², 4+4 (колір)', format: 'A5', color: '4+4', paper: 'крейдований 100 г/м²', weight: 100, rates: [2.52, 2.52, 2.40, 2.06, 1.36, 0.75] },
-        '2.6': { label: 'поз. 2.6: крейдований 120 г/м², 4+4 (колір)', format: 'A5', color: '4+4', paper: 'крейдований 120 г/м²', weight: 120, rates: [2.52, 2.52, 2.40, 2.09, 1.39, 0.79] },
-        // A4 options
-        '2.7': { label: 'поз. 2.7: офсетний 120 г/м², 1+1 (ч/б)', format: 'A4', color: '1+1', paper: 'офсетний 120 г/м²', weight: 120, rates: [1.80, 1.80, 1.68, 1.20, 0.86, 0.64] },
-        '2.8': { label: 'поз. 2.8: крейдований 80 г/м², 1+1 (ч/б)', format: 'A4', color: '1+1', paper: 'крейдований 80 г/м²', weight: 80, rates: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60] },
-        '2.9': { label: 'поз. 2.9: крейдований 80 г/м², 4+4 (колір)', format: 'A4', color: '4+4', paper: 'крейдований 80 г/м²', weight: 80, rates: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44] },
-        '2.10': { label: 'поз. 2.10: офсетний 80 г/м², 4+4 (колір)', format: 'A4', color: '4+4', paper: 'офсетний 80 г/м²', weight: 80, rates: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44] },
-        '2.11': { label: 'поз. 2.11: крейдований 100 г/м², 1+1 (ч/б)', format: 'A4', color: '1+1', paper: 'крейдований 100 г/м²', weight: 100, rates: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60] },
-        '2.12': { label: 'поз. 2.12: крейдований 100 г/м², 4+4 (колір)', format: 'A4', color: '4+4', paper: 'крейдований 100 г/м²', weight: 100, rates: [5.04, 5.04, 4.80, 4.08, 2.69, 1.48] },
-        '2.13': { label: 'поз. 2.13: крейдований 120 г/м², 4+4 (колір)', format: 'A4', color: '4+4', paper: 'крейдований 120 г/м²', weight: 120, rates: [5.04, 5.04, 4.80, 4.12, 2.72, 1.50] }
+        // A5 positions
+        A5_coated_80_1: { pos: '2.1', prices: [0.90, 0.90, 0.84, 0.60, 0.42, 0.30] },
+        A5_coated_80_4: { pos: '2.2', prices: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72] },
+        A5_offset_80_4: { pos: '2.3', prices: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72] },
+        A5_coated_100_1: { pos: '2.4', prices: [0.90, 0.90, 0.84, 0.60, 0.43, 0.32] },
+        A5_coated_100_4: { pos: '2.5', prices: [2.52, 2.52, 2.40, 2.06, 1.36, 0.75] },
+        A5_coated_120_4: { pos: '2.6', prices: [2.52, 2.52, 2.40, 2.09, 1.39, 0.79] },
+        
+        // A4 positions
+        A4_offset_120_1: { pos: '2.7', prices: [1.80, 1.80, 1.68, 1.20, 0.86, 0.64] },
+        A4_coated_80_1: { pos: '2.8', prices: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60] },
+        A4_coated_80_4: { pos: '2.9', prices: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44] },
+        A4_offset_80_4: { pos: '2.10', prices: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44] },
+        A4_coated_100_1: { pos: '2.11', prices: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60] },
+        A4_coated_100_4: { pos: '2.12', prices: [5.04, 5.04, 4.80, 4.08, 2.69, 1.48] },
+        A4_coated_120_4: { pos: '2.13', prices: [5.04, 5.04, 4.80, 4.12, 2.72, 1.50] }
     }
 };
 
@@ -243,29 +246,70 @@ function getTierIndex(qty) {
     return 5;
 }
 
-function updatePaperOptions() {
+function updateOptions() {
     const format = document.getElementById('format').value;
-    const color = document.getElementById('blockColor').value;
-    const paperSelect = document.getElementById('blockPaperKey');
+    const paperSelect = document.getElementById('blockPaper');
     
     paperSelect.innerHTML = '';
-    
-    for (const [key, item] of Object.entries(TARIFFS.block)) {
-        if (item.format === format && item.color === color) {
-            const opt = document.createElement('option');
-            opt.value = key;
-            opt.innerText = item.label;
-            paperSelect.appendChild(opt);
-        }
+    if (format === 'A5') {
+        paperSelect.innerHTML = `
+            <option value="coated_80">крейдований 80 г/м²</option>
+            <option value="offset_80">офсетний 80 г/м²</option>
+            <option value="coated_100">крейдований 100 г/м²</option>
+            <option value="coated_120">крейдований 120 г/м² (тільки 4+4)</option>
+        `;
+    } else {
+        paperSelect.innerHTML = `
+            <option value="coated_80">крейдований 80 г/м²</option>
+            <option value="offset_80">офсетний 80 г/м²</option>
+            <option value="coated_100">крейдований 100 г/м²</option>
+            <option value="coated_120">крейдований 120 г/м² (тільки 4+4)</option>
+            <option value="offset_120">офсетний 120 г/м² (тільки 1+1)</option>
+        `;
     }
+    onPaperChange();
+}
+
+function onPaperChange() {
+    const paper = document.getElementById('blockPaper').value;
+    const colorSelect = document.getElementById('blockColor');
+    const opt4 = document.getElementById('optColor4');
+    const opt1 = document.getElementById('optColor1');
+    const noticeDiv = document.getElementById('paperRuleNotice');
     
+    noticeDiv.innerHTML = '';
+
+    if (paper === 'coated_120') {
+        // Coated 120 -> ONLY 4+4
+        opt4.disabled = false;
+        opt1.disabled = true;
+        colorSelect.value = '4+4';
+        noticeDiv.innerHTML = '<div class="alert-info-custom">ℹ️ Для <b>крейдованого паперу 120 г/м²</b> за Договором № 3463 передбачено тільки повнокольоровий друк (4+4).</div>';
+    } else if (paper === 'offset_120') {
+        // Offset 120 -> ONLY 1+1 (pos 2.7)
+        opt4.disabled = true;
+        opt1.disabled = false;
+        colorSelect.value = '1+1';
+        noticeDiv.innerHTML = '<div class="alert-info-custom">ℹ️ Для <b>офсетного паперу 120 г/м²</b> за Договором № 3463 передбачено тільки однокольоровий друк (1+1).</div>';
+    } else if (paper === 'offset_80') {
+        // Offset 80 -> ONLY 4+4 (pos 2.3 / 2.10)
+        opt4.disabled = false;
+        opt1.disabled = true;
+        colorSelect.value = '4+4';
+        noticeDiv.innerHTML = '<div class="alert-info-custom">ℹ️ Для <b>офсетного паперу 80 г/м²</b> за Договором № 3463 передбачено повнокольоровий друк (4+4).</div>';
+    } else {
+        // Coated 80 & 100 -> both 1+1 and 4+4 allowed
+        opt4.disabled = false;
+        opt1.disabled = false;
+    }
+
     calculateItem();
 }
 
 function calculateItem() {
     const format = document.getElementById('format').value;
     const finish = document.getElementById('coverFinish').value;
-    const blockKey = document.getElementById('blockPaperKey').value;
+    const paper = document.getElementById('blockPaper').value;
     const color = document.getElementById('blockColor').value;
     const pages = parseInt(document.getElementById('pageCount').value) || 0;
     const binding = document.getElementById('binding').value;
@@ -274,8 +318,6 @@ function calculateItem() {
     const valDiv = document.getElementById('validationDiv');
     valDiv.innerHTML = '';
 
-    const blockObj = TARIFFS.block[blockKey];
-
     // Validation for staple binding
     if (binding === 'staple') {
         let alerts = [];
@@ -283,15 +325,14 @@ function calculateItem() {
             alerts.push(`<div class="alert-danger-custom">⚠️ <b>Помилка кратності:</b> При скріпленні на 2 скоби (поз. 3.1) кількість сторінок внутрішнього блоку обов'язково має бути кратною 4 (наприклад: 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64). Поточна кількість: <b>${pages} ст.</b></div>`);
         }
         
-        const paperWeight = blockObj ? blockObj.weight : 80;
-        const maxStaplePages = (paperWeight <= 80) ? 64 : 48;
+        const maxStaplePages = (paper.includes('80')) ? 64 : 48;
         if (pages > maxStaplePages) {
-            alerts.push(`<div class="alert-warning-custom">⚠️ <b>Технологічне обмеження:</b> Обсяг у <b>${pages} сторінок</b> перевищує допустиму товщину корінця для 2 скоб при щільності паперу ${paperWeight} г/м² (макс. ${maxStaplePages} ст.). Рекомендовано обрати <b>КБС (клей, поз. 3.2)</b> або <b>пружину (поз. 3.3/3.4)</b>.</div>`);
+            alerts.push(`<div class="alert-warning-custom">⚠️ <b>Технологічне обмеження:</b> Обсяг у <b>${pages} сторінок</b> перевищує допустиму товщину корінця для 2 скоб при щільності ${paper.replace('_', ' ')} г/м² (макс. ${maxStaplePages} ст.). Рекомендовано обрати <b>КБС (клей, поз. 3.2)</b> або <b>пружину (поз. 3.3/3.4)</b>.</div>`);
         }
         valDiv.innerHTML = alerts.join('');
     }
 
-    if (qty <= 0 || pages <= 0 || !blockObj) {
+    if (qty <= 0 || pages <= 0) {
         document.getElementById('unitPriceDisplay').innerText = '0,00 грн';
         document.getElementById('totalPriceDisplay').innerText = '0,00 грн';
         return { unitPrice: 0, totalPrice: 0 };
@@ -300,7 +341,24 @@ function calculateItem() {
     const tierIdx = getTierIndex(qty);
     const coverPrice = TARIFFS.cover[format][finish][tierIdx];
     const bindingPrice = TARIFFS.binding[binding][tierIdx];
-    const pagePrice = blockObj.rates[tierIdx];
+
+    // Block page key
+    const colorCode = color === '4+4' ? '4' : '1';
+    let blockKey = `${format}_${paper}_${colorCode}`;
+    
+    let blockObj = TARIFFS.block[blockKey];
+    let pagePrice = blockObj ? blockObj.prices[tierIdx] : 0;
+    let posNum = blockObj ? blockObj.pos : '2.x';
+
+    if (!pagePrice) {
+        // fallback search
+        const fallbackKeys = Object.keys(TARIFFS.block);
+        const match = fallbackKeys.find(k => k.startsWith(`${format}_${paper}`));
+        if (match) {
+            pagePrice = TARIFFS.block[match].prices[tierIdx];
+            posNum = TARIFFS.block[match].pos;
+        }
+    }
 
     const blockTotalPrice = pagePrice * pages;
     const unitPrice = coverPrice + blockTotalPrice + bindingPrice;
@@ -314,12 +372,12 @@ function calculateItem() {
         totalPrice,
         coverPrice,
         pagePrice,
+        posNum,
         blockTotalPrice,
         bindingPrice,
         format,
         finish,
-        blockKey,
-        blockObj,
+        paper,
         color,
         pages,
         binding,
@@ -337,10 +395,11 @@ function addItem() {
     const calc = calculateItem();
     if (calc.unitPrice <= 0) return;
 
-    const finishNames = { none: 'без ламінації', matt: 'матова ламінація', gloss: 'глянцева ламінація' };
-    const bindingNames = { staple: '2 металеві скоби (поз. 3.1)', kbs: 'КБС (клей, поз. 3.2)', spring_metal: 'металева пружина (поз. 3.3)', spring_plastic: 'пластикова пружина (поз. 3.4)' };
+    const finishNames = { none: 'без ламінації (поз. 1.1/1.4)', matt: 'матова ламінація (поз. 1.2/1.5)', gloss: 'глянцева ламінація (поз. 1.3/1.6)' };
+    const bindingNames = { staple: '2 металеві скоби (поз. 3.1)', kbs: 'КБС клей (поз. 3.2)', spring_metal: 'металева пружина (поз. 3.3)', spring_plastic: 'пластикова пружина (поз. 3.4)' };
+    const paperNames = { coated_80: 'крейдований 80 г/м²', offset_80: 'офсетний 80 г/м²', coated_100: 'крейдований 100 г/м²', coated_120: 'крейдований 120 г/м²', offset_120: 'офсетний 120 г/м²' };
 
-    const detailText = `Формат: ${calc.format}. Обкладинка: крейдований картон 200 г/м² (${finishNames[calc.finish]}, ${calc.coverPrice.toFixed(2)} грн). Блок: ${calc.pages} ст. (${calc.blockObj.label}, ${calc.pagePrice.toFixed(2)} грн/ст. = ${calc.blockTotalPrice.toFixed(2)} грн). Скріплення: ${bindingNames[calc.binding]} (${calc.bindingPrice.toFixed(2)} грн). Розрахунок за 1 прим.: ${calc.coverPrice.toFixed(2)} + ${calc.blockTotalPrice.toFixed(2)} + ${calc.bindingPrice.toFixed(2)} = ${calc.unitPrice.toFixed(2)} грн з ПДВ.`;
+    const detailText = `Формат: ${calc.format}. Обкладинка: крейдований картон 200 г/м² (${finishNames[calc.finish]}, ${calc.coverPrice.toFixed(2)} грн). Блок: ${calc.pages} ст. (поз. ${calc.posNum}: ${paperNames[calc.paper]}, ${calc.color}, ${calc.pagePrice.toFixed(2)} грн/ст. = ${calc.blockTotalPrice.toFixed(2)} грн). Скріплення: ${bindingNames[calc.binding]} (${calc.bindingPrice.toFixed(2)} грн). Розрахунок за 1 прим.: ${calc.coverPrice.toFixed(2)} + ${calc.blockTotalPrice.toFixed(2)} + ${calc.bindingPrice.toFixed(2)} = ${calc.unitPrice.toFixed(2)} грн з ПДВ.`;
 
     items.push({
         id: Date.now(),
@@ -422,7 +481,7 @@ function copySpecification() {
     let text = `СПЕЦИФІКАЦІЯ / РОЗРАХУНОК ВАРТОСТІ ЗАМОВЛЕННЯ\n`;
     text += `до Заявки на закупівлю (Договір № 3463)\n`;
     text += `--------------------------------------------------------------------------------------------------\n`;
-    text += `№ | Найменування позиції / Специфікація | Повна інформація та розрахунок за 1 прим. | Од. вим. | Кількість | Ціна за од. (грн з ПДВ) | Загальна вартість (грн з ПДВ)\n`;
+    text += `№1 (Назва позиції / ДК) | Повна інформація та розрахунок за одиницю | Од. вим. | Кількість | Ціна за од. (грн з ПДВ) | Загальна вартість (грн з ПДВ)\n`;
     text += `--------------------------------------------------------------------------------------------------\n`;
 
     items.forEach((item, idx) => {
@@ -445,7 +504,7 @@ function copySpecification() {
 }
 
 // Initial setup
-updatePaperOptions();
+updateOptions();
 </script>
 </body>
 </html>
