@@ -1,1804 +1,463 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="carbon">
-  <title>Калькулятор поліграфічної продукції — Договір № 3463</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-
-      /* Page and surfaces (Carbon) */
-      --background: #ffffff;
-      --surface-container-low: #f4f4f4;
-      --surface-container: #f4f4f4;
-      --surface-container-high: #e0e0e0;
-
-      /* Ink */
-      --on-surface: #161616;
-      --on-surface-variant: #525252;
-
-      /* Rules */
-      --outline: #8d8d8d;
-      --outline-variant: #e0e0e0;
-
-      /* Accents */
-      --primary: #0f62fe;
-      --on-primary: #ffffff;
-      --primary-container: #d0e2ff;
-      --on-primary-container: #161616;
-      --secondary: #6f6f6f;
-      --tertiary: #198038;
-      --error: #da1e28;
-      --on-error: #ffffff;
-
-      /* Hover / interactive mixes */
-      --primary-hover: #0353e9;
-      --primary-active: #002d9c;
-      --danger-hover-bg: #fff1f1;
-
-      /* Data series */
-      --data-1: #0f62fe;
-      --data-2: #6929c4;
-      --data-3: #005d5d;
-      --data-4: #9f1853;
-      --data-context: #8d8d8d;
-
-      /* Fonts */
-      --font-headline: 'IBM Plex Sans', sans-serif;
-      --font-body: 'IBM Plex Sans', sans-serif;
-      --font-label: 'IBM Plex Mono', monospace;
-
-      /* Shape */
-      --rounded: 0.125rem;
-      --rounded-lg: 0.25rem;
-      --rounded-full: 0.75rem;
-
-      /* Style effects */
-      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
-      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
-      --rule: 1px solid var(--outline-variant);
-      --field-rule: 1px solid var(--outline);
-      --indicator: 2px solid var(--primary);
-
-      /* Shared semantic & focus */
-      --positive: #198038;
-      --warning: #7a5900;
-      --focus: #0f62fe;
-
-      /* Type scale (Focused Tool) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
-
-      /* Spacing scale (4pt base) */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-      --space-3xl: 6rem;
-
-      /* Motion */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --dur-micro: 120ms;
-      --dur-short: 220ms;
-      --dur-long: 420ms;
-    }
-
-    /* Base reset */
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      overflow-x: clip;
-      margin: 0;
-      padding: 0;
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    header { position: static !important; }
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    .page-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-xl);
-      padding: var(--space-lg);
-      max-width: 1280px;
-      margin: 0 auto;
-      overflow: hidden;
-    }
-    .page-grid * { min-width: 0; }
-
-    /* Focus rings */
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    /* Typography helpers */
-    .mono-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--on-surface-variant);
-      margin: 0;
-    }
-
-    .page-header {
-      border-bottom: var(--rule);
-      padding-bottom: var(--space-lg);
-      display: grid;
-      gap: var(--space-sm);
-    }
-    .header-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm) var(--space-md);
-    }
-    .session-tag {
-      display: inline-flex;
-      align-items: center;
-      height: 24px;
-      padding: 0 var(--space-sm);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      border-radius: var(--rounded-full);
-      font-size: var(--label-size);
-      font-weight: 500;
-    }
-    .headline {
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
-      font-weight: 300;
-      line-height: 1.18;
-      letter-spacing: 0;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .headline strong {
-      font-weight: 600;
-    }
-    .header-lede {
-      margin: 0;
-      max-width: 68ch;
-      color: var(--on-surface-variant);
-      font-size: var(--body-size);
-    }
-
-    /* Section structure */
-    .section-block {
-      display: grid;
-      gap: var(--space-lg);
-    }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: var(--space-md);
-      border-bottom: var(--rule);
-      padding-bottom: var(--space-sm);
-    }
-    .section-title {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 300;
-      line-height: 1.25;
-      margin: 0;
-    }
-    .section-title strong {
-      font-weight: 600;
-    }
-
-    /* Form layout */
-    .config-form {
-      display: grid;
-      gap: var(--space-lg);
-    }
-    .form-group-layer {
-      background-color: var(--surface-container);
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-md);
-    }
-    .group-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-sm);
-      border-bottom: var(--rule);
-      padding-bottom: var(--space-xs);
-    }
-    .group-title {
-      font-size: var(--subhead-size);
-      font-weight: 600;
-      margin: 0;
-      color: var(--on-surface);
-    }
-    .group-note {
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-      margin: 0;
-    }
-
-    .grid-primary-row {
-      display: grid;
-      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1.2fr);
-      gap: var(--space-md);
-      align-items: start;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-md);
-      align-items: start;
-    }
-    .grid-2-action {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: var(--space-md);
-      align-items: end;
-    }
-
-    /* Fields */
-    .field {
-      display: grid;
-      gap: var(--space-xs);
-      align-content: start;
-    }
-    .field-label {
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-      line-height: 1.3;
-    }
-    .required-mark {
-      color: var(--error);
-    }
-    .input-control,
-    .select-control {
-      width: 100%;
-      height: 44px;
-      background-color: var(--background);
-      border: none;
-      border-bottom: var(--field-rule);
-      border-radius: 0;
-      padding: 0 var(--space-md);
-      color: var(--on-surface);
-      font-size: var(--body-size);
-      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-    }
-    .form-group-layer .input-control,
-    .form-group-layer .select-control {
-      background-color: var(--background);
-    }
-    .input-control:hover,
-    .select-control:hover {
-      background-color: var(--surface-container-low);
-    }
-    .select-control {
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: var(--space-xl);
-      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%),
-                        linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
-      background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
-      cursor: pointer;
-    }
-    .input-mono {
-      font-family: var(--font-label);
-    }
-    .input-control.is-invalid,
-    .select-control.is-invalid {
-      border-bottom-color: var(--error);
-      box-shadow: inset 0 -1px 0 0 var(--error);
-    }
-    .field-helper {
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-      line-height: 1.35;
-      min-height: 1rem;
-    }
-    .field-error {
-      font-size: 0.75rem;
-      color: var(--error);
-      font-weight: 500;
-      line-height: 1.35;
-    }
-
-    /* Format segmented toggle */
-    .segmented-group {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      background-color: var(--background);
-      border-bottom: var(--field-rule);
-      height: 44px;
-    }
-    .segmented-btn {
-      border: none;
-      background-color: transparent;
-      color: var(--on-surface-variant);
-      font-family: var(--font-label);
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      height: 100%;
-      padding: 0 var(--space-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .segmented-btn:hover {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface);
-    }
-    .segmented-btn.is-active {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 600;
-      border-bottom: var(--indicator);
-    }
-
-    /* Form action bar */
-    .form-submit-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      background-color: var(--surface-container);
-      padding: var(--space-md);
-      border-left: 3px solid var(--primary);
-    }
-    .live-quote-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: var(--space-sm) var(--space-lg);
-    }
-    .live-quote-item {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-sm);
-    }
-    .live-quote-val {
-      font-family: var(--font-label);
-      font-size: 1.25rem;
-      font-weight: 500;
-      color: var(--on-surface);
-    }
-
-    /* Buttons (Carbon) */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
-      border: 1px solid transparent;
-      border-radius: 0;
-      font-size: var(--body-size);
-      font-weight: 400;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .btn svg {
-      flex-shrink: 0;
-      width: 16px;
-      height: 16px;
-    }
-    .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-    }
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
-    .btn-primary:active {
-      background-color: var(--primary-active);
-    }
-    .btn-secondary {
-      background-color: var(--background);
-      color: var(--primary);
-      border-color: var(--primary);
-    }
-    .btn-secondary:hover {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-    .btn-danger-ghost {
-      background-color: var(--background);
-      color: var(--error);
-      border-color: var(--outline-variant);
-    }
-    .btn-danger-ghost:hover {
-      background-color: var(--danger-hover-bg);
-      border-color: var(--error);
-    }
-    .btn-danger-ghost[data-armed="true"] {
-      background-color: var(--error);
-      color: var(--on-error);
-      border-color: var(--error);
-    }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      align-items: center;
-    }
-
-    /* Notification strip */
-    .status-strip {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      background-color: var(--surface-container);
-      padding: var(--space-sm) var(--space-md);
-      border-left: 3px solid var(--primary);
-      font-size: 0.875rem;
-    }
-    .status-strip.is-visible {
-      display: flex;
-    }
-    .status-strip.is-success {
-      border-left-color: var(--positive);
-    }
-    .status-strip.is-error {
-      border-left-color: var(--error);
-    }
-    .status-strip.is-warning {
-      border-left-color: var(--warning);
-    }
-    .status-close {
-      background: transparent;
-      border: none;
-      min-width: 36px;
-      min-height: 36px;
-      cursor: pointer;
-      color: var(--on-surface-variant);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .status-close:hover {
-      color: var(--on-surface);
-      background-color: var(--surface-container-high);
-    }
-
-    /* Clipboard manual fallback box */
-    .copy-fallback-box {
-      display: none;
-      gap: var(--space-sm);
-      background-color: var(--surface-container);
-      padding: var(--space-md);
-      border-left: 3px solid var(--warning);
-    }
-    .copy-fallback-box.is-visible {
-      display: grid;
-    }
-    .copy-fallback-textarea {
-      width: 100%;
-      min-height: 120px;
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      padding: var(--space-sm);
-      border: 1px solid var(--outline);
-      background-color: var(--background);
-      resize: vertical;
-    }
-
-    /* Specification Table */
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      border-top: var(--rule);
-      border-bottom: var(--rule);
-    }
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 920px;
-      font-size: 0.875rem;
-    }
-    .spec-table thead th {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      text-align: left;
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: var(--rule);
-      vertical-align: bottom;
-    }
-    .spec-table thead th.col-num,
-    .spec-table tbody td.col-num {
-      text-align: right;
-    }
-    .spec-table thead th.col-center,
-    .spec-table tbody td.col-center {
-      text-align: center;
-    }
-    .spec-table tbody tr {
-      background-color: var(--background);
-      border-bottom: var(--rule);
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .spec-table tbody tr:nth-child(even) {
-      background-color: var(--surface-container-low);
-    }
-    .spec-table tbody tr:hover {
-      background-color: var(--surface-container-high);
-    }
-    .spec-table tbody td {
-      padding: var(--space-md);
-      vertical-align: top;
-    }
-    .spec-table tbody td.col-num {
-      font-family: var(--font-label);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .cell-pos-num {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-      display: block;
-      margin-bottom: var(--space-xs);
-    }
-    .cell-title {
-      font-weight: 600;
-      color: var(--on-surface);
-      word-break: break-word;
-    }
-    .cell-specs-physical {
-      color: var(--on-surface);
-      margin-bottom: var(--space-xs);
-      line-height: 1.45;
-    }
-    .cell-specs-math {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-      background-color: var(--surface-container);
-      padding: var(--space-xs) var(--space-sm);
-      border-left: 2px solid var(--primary);
-      line-height: 1.45;
-    }
-    .spec-table tbody tr:nth-child(even) .cell-specs-math {
-      background-color: var(--background);
-    }
-    .cell-total-strong {
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-    .btn-row-remove {
-      background-color: transparent;
-      border: 1px solid transparent;
-      min-width: 44px;
-      min-height: 44px;
-      cursor: pointer;
-      color: var(--on-surface-variant);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .btn-row-remove:hover {
-      background-color: var(--danger-hover-bg);
-      color: var(--error);
-      border-color: var(--error);
-    }
-
-    /* Empty state */
-    .empty-state {
-      background-color: var(--surface-container);
-      padding: var(--space-xl) var(--space-lg);
-      display: grid;
-      gap: var(--space-xs);
-      border-left: 3px solid var(--outline);
-    }
-    .empty-state-title {
-      font-weight: 600;
-      color: var(--on-surface);
-      margin: 0;
-    }
-    .empty-state-desc {
-      margin: 0;
-      color: var(--on-surface-variant);
-      max-width: 65ch;
-    }
-
-    /* Totals KPI strip below table */
-    .totals-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-    .kpi-tile {
-      background-color: var(--surface-container);
-      padding: var(--space-md);
-      display: grid;
-      gap: var(--space-xs);
-      align-content: space-between;
-    }
-    .kpi-tile.is-primary-kpi {
-      border-bottom: var(--indicator);
-    }
-    .kpi-tile.is-over-budget {
-      border-bottom: 2px solid var(--error);
-    }
-    .kpi-value {
-      font-family: var(--font-label);
-      font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
-      font-weight: 300;
-      line-height: 1.2;
-      color: var(--on-surface);
-      font-variant-numeric: tabular-nums;
-    }
-    .kpi-sub {
-      font-size: 0.75rem;
-      color: var(--on-surface-variant);
-    }
-    .kpi-sub.is-error {
-      color: var(--error);
-      font-weight: 600;
-    }
-
-    /* Footer source note */
-    .page-footer {
-      border-top: var(--rule);
-      padding-top: var(--space-md);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: var(--space-sm) var(--space-lg);
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Responsive adjustments */
-    @container (max-width: 680px) {
-      .grid-primary-row,
-      .grid-3,
-      .grid-2-action,
-      .totals-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-container-wrap {
-      container-type: inline-size;
-    }
-
-    @media (max-width: 820px) {
-      .grid-primary-row,
-      .grid-3,
-      .grid-2-action,
-      .totals-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-md);
-        gap: var(--space-lg);
-      }
-      .form-submit-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .btn {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .toolbar-actions {
-        width: 100%;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор поліграфічної продукції (Договір № 3463)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #212529; }
+        .card { border-radius: 12px; border: 1px solid #e3e8ee; box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 24px; }
+        .card-header { background-color: #ffffff; border-bottom: 1px solid #e3e8ee; padding: 16px 24px; font-weight: 600; font-size: 1.1rem; }
+        .btn-primary { background-color: #0d6efd; border-color: #0d6efd; padding: 10px 24px; font-weight: 500; border-radius: 8px; }
+        .btn-primary:hover { background-color: #0b5ed7; }
+        .alert-warning-custom { background-color: #fff3cd; border-color: #ffe69c; color: #664d03; border-radius: 8px; padding: 12px 16px; font-size: 0.95rem; margin-top: 12px; }
+        .alert-danger-custom { background-color: #f8d7da; border-color: #f5c2c7; color: #842029; border-radius: 8px; padding: 12px 16px; font-size: 0.95rem; margin-top: 12px; }
+        .table-spec th { background-color: #f1f5f9; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; color: #475569; }
+        .table-spec td { vertical-align: middle; font-size: 0.95rem; }
+        .badge-tariff { background-color: #e2e8f0; color: #334155; font-weight: 500; }
+        .spec-copy-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; font-family: monospace; font-size: 0.88rem; white-space: pre-wrap; max-height: 350px; overflow-y: auto; }
+    </style>
 </head>
-<body>
-  <div class="page-grid">
-    <header class="page-header">
-      <div class="header-meta">
-        <p class="mono-label">Договір № 3463 · Річна угода на поліграфічну продукцію</p>
-        <span class="session-tag">Чиста сесія (без збереження даних)</span>
-      </div>
-      <h1 class="headline">Калькулятор поліграфічної продукції <strong>за Договором № 3463</strong></h1>
-      <p class="header-lede">
-        Налаштуйте технічні параметри видання для автоматичного розрахунку вартості за одиницю та тираж з урахуванням ПДВ і сформуйте зведену специфікацію замовлення.
-      </p>
-    </header>
+<body class="py-4">
+<div class="container" style="max-width: 1050px;">
 
-    <main class="section-block">
-      <!-- SECTION 1: PARAMETER INPUT FORM -->
-      <section class="section-block form-container-wrap" aria-labelledby="form-section-title">
-        <div class="section-head">
-          <h2 id="form-section-title" class="section-title">Параметри <strong>позиції замовлення</strong></h2>
-          <p class="mono-label">Ціни з урахуванням усіх податків і зборів (з ПДВ)</p>
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+        <div>
+            <h3 class="fw-bold mb-1">Калькулятор поліграфічної продукції</h3>
+            <p class="text-muted mb-0">Розрахунок вартості замовлень та формування специфікацій (Договір № 3463)</p>
         </div>
+        <span class="badge bg-primary px-3 py-2 fs-6">Договір № 3463</span>
+    </div>
 
-        <form id="item-form" class="config-form" novalidate onsubmit="return handleAddItem(event)">
-          <!-- Group 1: Identification, Format, Print Run -->
-          <div class="form-group-layer">
-            <div class="group-header">
-              <h3 class="group-title">1. Загальні відомості та тираж</h3>
-              <p class="group-note" id="tier-delivery-note">Діапазон тиражу та термін поставки визначаються автоматично</p>
-            </div>
-
-            <div class="grid-primary-row">
-              <div class="field">
-                <label class="field-label" for="input-title">
-                  Назва видання / позиції <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="input-title"
-                  class="input-control"
-                  maxlength="220"
-                  placeholder="Наприклад: Інформаційна брошура з безпеки"
-                  oninput="clearTitleError()"
-                >
-                <span class="field-error" id="error-title" role="alert"></span>
-              </div>
-
-              <div class="field">
-                <span class="field-label" id="format-group-label">Формат видання</span>
-                <div class="segmented-group" role="group" aria-labelledby="format-group-label">
-                  <button
-                    type="button"
-                    id="btn-format-a5"
-                    class="segmented-btn is-active"
-                    aria-pressed="true"
-                    onclick="setFormat('A5')"
-                  >
-                    А5
-                  </button>
-                  <button
-                    type="button"
-                    id="btn-format-a4"
-                    class="segmented-btn"
-                    aria-pressed="false"
-                    onclick="setFormat('A4')"
-                  >
-                    А4
-                  </button>
+    <!-- Main Calculator Form -->
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <span>Параметри позиції поліграфії</span>
+            <small class="text-muted">Формування нового виробу</small>
+        </div>
+        <div class="card-body p-4">
+            <form id="calcForm">
+                
+                <!-- 1. Назва та формат -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-medium">Назва позиції / Закупівлі (за ДК)</label>
+                        <input type="text" id="itemName" class="form-control" placeholder="напр., Інструкція користувача А5 або Брошура навчальна" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-medium">Формат виробу</label>
+                        <select id="format" class="form-select" onchange="updateOptions()">
+                            <option value="A5">А5 (148 × 210 мм)</option>
+                            <option value="A4">А4 (210 × 297 мм)</option>
+                        </select>
+                    </div>
                 </div>
-                <span class="field-helper" id="format-helper">148 × 210 мм</span>
-              </div>
 
-              <div class="field">
-                <label class="field-label" for="input-quantity">
-                  Тираж (кількість примірників, шт.) <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-                <input
-                  type="number"
-                  id="input-quantity"
-                  class="input-control input-mono"
-                  min="1"
-                  step="1"
-                  value="100"
-                  oninput="onParamsChange()"
-                >
-                <span class="field-helper" id="quantity-helper">Діапазон: 100–299 шт. · Поставка: 6 к.д.</span>
-                <span class="field-error" id="error-quantity" role="alert"></span>
-              </div>
+                <!-- 2. Обкладинка (Зафіксовано 200 г/м²) -->
+                <div class="p-3 bg-light rounded-3 mb-3 border">
+                    <div class="fw-bold mb-2 text-dark">1. Обкладинка (Картон 200 г/м²)</div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-muted">Щільність картону</label>
+                            <input type="text" class="form-control" value="крейдований картон 200 г/м²" disabled readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">Оздоблення обкладинки</label>
+                            <select id="coverFinish" class="form-select" onchange="calculateItem()">
+                                <option value="none">без ламінації</option>
+                                <option value="matt" selected>матова ламінація</option>
+                                <option value="gloss">глянцева ламінація</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Внутрішній блок -->
+                <div class="p-3 bg-light rounded-3 mb-3 border">
+                    <div class="fw-bold mb-2 text-dark">2. Внутрішній блок</div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label small fw-medium">Тип та щільність паперу</label>
+                            <select id="blockPaper" class="form-select" onchange="updateOptions()">
+                                <!-- Dynamic options based on format -->
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-medium">Кольоровість друку</label>
+                            <select id="blockColor" class="form-select" onchange="updateOptions()">
+                                <option value="4+4" selected>4+4 (повноколірний двосторонній)</option>
+                                <option value="1+1">1+1 (одноколірний / чорно-білий)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-medium">Кількість сторінок блоку</label>
+                            <input type="number" id="pageCount" class="form-control" value="32" min="4" step="2" onchange="calculateItem()" oninput="calculateItem()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Скріплення та тираж -->
+                <div class="p-3 bg-light rounded-3 mb-3 border">
+                    <div class="fw-bold mb-2 text-dark">3. Скріплення та Тираж</div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">Спосіб скріплення</label>
+                            <select id="binding" class="form-select" onchange="calculateItem()">
+                                <option value="staple" selected>2 металеві скоби</option>
+                                <option value="kbs">клейове безшвейне скріплення (КБС)</option>
+                                <option value="spring_metal">металева пружина</option>
+                                <option value="spring_plastic">пластикова пружина</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-medium">Тираж партії (шт.)</label>
+                            <input type="number" id="quantity" class="form-control" value="500" min="1" onchange="calculateItem()" oninput="calculateItem()">
+                        </div>
+                    </div>
+
+                    <!-- Validation Alerts -->
+                    <div id="validationDiv"></div>
+                </div>
+
+                <!-- Current Item Calculation Summary -->
+                <div class="d-flex align-items-center justify-content-between p-3 bg-white border rounded-3 mb-3">
+                    <div>
+                        <small class="text-muted d-block">Розрахункова вартість за 1 примірник:</small>
+                        <span id="unitPriceDisplay" class="fs-4 fw-bold text-primary">0,00 грн</span>
+                        <small class="text-muted ms-2">(з ПДВ)</small>
+                    </div>
+                    <div class="text-end">
+                        <small class="text-muted d-block">Загальна вартість позиції:</small>
+                        <span id="totalPriceDisplay" class="fs-4 fw-bold text-dark">0,00 грн</span>
+                        <small class="text-muted ms-2">(з ПДВ)</small>
+                    </div>
+                </div>
+
+                <!-- Add Button -->
+                <div class="d-grid">
+                    <button type="button" class="btn btn-primary btn-lg" onclick="addItem()">
+                        + Додати позицію до специфікації
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Consolidated Specification Table -->
+    <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <span>Специфікація замовлення (Договір № 3463)</span>
+            <button class="btn btn-outline-danger btn-sm" onclick="clearAllItems()">Очистити все</button>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-spec mb-0" id="specTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">№</th>
+                            <th style="width: 25%;">Назва позиції / ДК</th>
+                            <th style="width: 35%;">Повна інформація та розрахунок за 1 прим.</th>
+                            <th style="width: 8%; text-align: center;">Од. вим.</th>
+                            <th style="width: 10%; text-align: right;">Кількість</th>
+                            <th style="width: 12%; text-align: right;">Ціна за од.</th>
+                            <th style="width: 13%; text-align: right;">Загальна сума</th>
+                            <th style="width: 5%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="specTableBody">
+                        <tr id="emptyRow">
+                            <td colspan="8" class="text-center py-4 text-muted">Не додано жодної позиції. Заповніть форму вище та натисніть «Додати позицію».</td>
+                        </tr>
+                    </tbody>
+                    <tfoot id="specTableFoot" style="display: none;">
+                        <tr class="table-secondary fw-bold">
+                            <td colspan="4" class="text-end fs-6">РАЗОМ ПО ЗАМОВЛЕННЮ:</td>
+                            <td class="text-end fs-6" id="totalQtySum">0 шт.</td>
+                            <td></td>
+                            <td class="text-end fs-6 text-primary" id="totalGrandSum">0,00 грн</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
             </div>
-          </div>
-
-          <!-- Group 2: Cover -->
-          <div class="form-group-layer">
-            <div class="group-header">
-              <h3 class="group-title">2. Обкладинка</h3>
-              <p class="group-note">Розділ 1 Договору: вартість фіксується за форматом, типом ламінації та тиражем</p>
-            </div>
-
-            <div class="grid-3">
-              <div class="field">
-                <label class="field-label" for="select-cover-density">Щільність паперу обкладинки</label>
-                <select id="select-cover-density" class="select-control" onchange="onParamsChange()">
-                  <option value="крейдований картон 200 г/м²">Крейдований картон 200 г/м² (не менше 200 г/м²)</option>
-                  <option value="крейдований картон 250 г/м²">Крейдований картон 250 г/м²</option>
-                  <option value="крейдований картон 300 г/м²">Крейдований картон 300 г/м²</option>
-                </select>
-                <span class="field-helper">За Договором — не менше 200 г/м²</span>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="select-cover-color">Кольоровість обкладинки</label>
-                <select id="select-cover-color" class="select-control" onchange="onParamsChange()">
-                  <option value="4+0 (повноколірний односторонній)">4+0 (повноколірний односторонній)</option>
-                  <option value="4+4 (повноколірний двосторонній)">4+4 (повноколірний двосторонній)</option>
-                  <option value="1+0 (одноколірний односторонній)">1+0 (одноколірний односторонній)</option>
-                  <option value="1+1 (одноколірний двосторонній)">1+1 (одноколірний двосторонній)</option>
-                </select>
-                <span class="field-helper">Передається до технічного опису позиції</span>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="select-cover-lamination">Вид ламінації</label>
-                <select id="select-cover-lamination" class="select-control" onchange="onParamsChange()">
-                  <option value="none">Без ламінації</option>
-                  <option value="matte" selected>Матова ламінація</option>
-                  <option value="glossy">Глянцева ламінація</option>
-                </select>
-                <span class="field-helper" id="cover-rate-helper">Тариф за 1 обкладинку</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Group 3: Inner Block -->
-          <div class="form-group-layer">
-            <div class="group-header">
-              <h3 class="group-title">3. Внутрішній блок</h3>
-              <p class="group-note">Розділ 2 Договору: розрахунок за формулою Ціна 1 стор. × Кількість сторінок</p>
-            </div>
-
-            <div class="grid-3">
-              <div class="field">
-                <label class="field-label" for="select-block-paper">Щільність та тип паперу</label>
-                <select id="select-block-paper" class="select-control" onchange="onBlockPaperChange()"></select>
-                <span class="field-helper" id="block-paper-helper">Доступні варіанти для обраного формату</span>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="select-block-color">Кольоровість внутрішнього блоку</label>
-                <select id="select-block-color" class="select-control" onchange="onParamsChange()"></select>
-                <span class="field-helper" id="block-color-helper">Відповідно до таблиці Договору</span>
-              </div>
-
-              <div class="field">
-                <label class="field-label" for="input-pages">
-                  Точна кількість сторінок <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-                <input
-                  type="number"
-                  id="input-pages"
-                  class="input-control input-mono"
-                  min="1"
-                  step="1"
-                  value="32"
-                  oninput="onParamsChange()"
-                >
-                <span class="field-helper" id="pages-helper">Кількість сторінок (не аркушів)</span>
-                <span class="field-error" id="error-pages" role="alert"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Group 4: Binding & Submit Bar -->
-          <div class="form-group-layer">
-            <div class="group-header">
-              <h3 class="group-title">4. Спосіб скріплення</h3>
-              <p class="group-note">Розділ 3 Договору: вартість скріплення одного примірника</p>
-            </div>
-
-            <div class="grid-2-action">
-              <div class="field">
-                <label class="field-label" for="select-binding">Спосіб скріплення</label>
-                <select id="select-binding" class="select-control" onchange="onParamsChange()">
-                  <option value="staples">2 металеві скоби</option>
-                  <option value="glue">Клейове безшвейне скріплення (КБС)</option>
-                  <option value="metal_spring">Металева пружина</option>
-                  <option value="plastic_spring">Пластикова пружина</option>
-                </select>
-                <span class="field-helper" id="binding-helper">Тариф залежить від діапазону тиражу</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-submit-bar">
-            <div class="live-quote-strip" aria-live="polite">
-              <div class="live-quote-item">
-                <span class="mono-label">Ціна за 1 шт.:</span>
-                <span class="live-quote-val" id="live-unit-price">0,00 ₴</span>
-              </div>
-              <div class="live-quote-item">
-                <span class="mono-label">Загалом по позиції:</span>
-                <span class="live-quote-val" id="live-total-price">0,00 ₴</span>
-              </div>
-            </div>
-
-            <button type="submit" id="btn-add-item" class="btn btn-primary">
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2.5 4h11M2.5 8h7M2.5 12h7M12.5 9.5v4M10.5 11.5h4"/>
-              </svg>
-              <span>+ Додати позицію до специфікації</span>
+        </div>
+        <div class="card-footer p-3 bg-light d-flex align-items-center justify-content-between">
+            <span class="text-muted small">Дані підготовлено для копіювання в заявку на закупівлю</span>
+            <button class="btn btn-success" id="btnCopy" onclick="copySpecification()" disabled>
+                📋 Скопіювати специфікацію для заявки на закупівлю
             </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- SECTION 2: ORDER SPECIFICATION TABLE -->
-      <section class="section-block" aria-labelledby="spec-section-title">
-        <div class="section-head">
-          <h2 id="spec-section-title" class="section-title">Специфікація <strong>замовлення</strong></h2>
-
-          <div class="toolbar-actions">
-            <button
-              type="button"
-              id="btn-copy-spec"
-              class="btn btn-secondary"
-              onclick="copySpecification()"
-            >
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="5.5" y="5.5" width="8" height="8"/>
-                <path d="M3.5 10.5H2.5v-8h8v1"/>
-              </svg>
-              <span>Скопіювати специфікацію для заявки на закупівлю</span>
-            </button>
-
-            <button
-              type="button"
-              id="btn-reset-all"
-              class="btn btn-danger-ghost"
-              data-armed="false"
-              onclick="handleResetAll(this)"
-            >
-              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M2.5 4.5h11M6 4.5V2.5h4v2M4.5 4.5l.7 9h5.6l.7-9"/>
-              </svg>
-              <span>Очистити все / Новий розрахунок</span>
-            </button>
-          </div>
         </div>
+    </div>
 
-        <div id="status-strip" class="status-strip" role="status" aria-live="polite">
-          <span id="status-message"></span>
-          <button type="button" class="status-close" aria-label="Закрити сповіщення" onclick="hideStatus()">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75">
-              <path d="M3 3l10 10M13 3L3 13"/>
-            </svg>
-          </button>
-        </div>
+    <!-- Copied Text Modal / Output Preview -->
+    <div class="mt-4" id="copyPreviewDiv" style="display: none;">
+        <h6 class="fw-bold">Текст для вставки в Заявку на закупівлю:</h6>
+        <div class="spec-copy-box" id="copyBoxText"></div>
+    </div>
 
-        <div id="copy-fallback-box" class="copy-fallback-box">
-          <span class="field-label">Скопіюйте текст специфікації вручну (Ctrl+C / Cmd+C):</span>
-          <textarea id="copy-fallback-textarea" class="copy-fallback-textarea" readonly></textarea>
-        </div>
+</div>
 
-        <div id="empty-state" class="empty-state">
-          <p class="empty-state-title">Специфікація замовлення ще не сформована</p>
-          <p class="empty-state-desc">
-            Заповніть параметри поліграфічної продукції у формі вище та натисніть «+ Додати позицію до специфікації». Таблиця автоматично сформує повний технічний опис і розшифровку вартості.
-          </p>
-        </div>
+<script>
+// Price tables according to Contract 3463
+const TARIFFS = {
+    cover: {
+        A5: { none: [15.0, 12.0, 10.8, 9.6, 9.6, 6.72], matt: [18.0, 15.0, 13.8, 12.6, 12.6, 7.80], gloss: [18.0, 15.0, 13.8, 12.6, 12.6, 7.80] },
+        A4: { none: [30.0, 24.0, 21.6, 19.2, 19.2, 7.80], matt: [36.0, 30.0, 27.6, 25.2, 25.2, 9.84], gloss: [36.0, 30.0, 27.6, 25.2, 25.2, 9.84] }
+    },
+    binding: {
+        staple: [0.24, 0.24, 0.24, 0.21, 0.21, 0.21],
+        kbs: [12.0, 10.8, 8.40, 7.80, 7.20, 7.08],
+        spring_metal: [10.20, 10.20, 9.00, 9.00, 8.76, 8.76],
+        spring_plastic: [10.20, 10.20, 9.00, 9.00, 8.76, 8.76]
+    },
+    block: {
+        A5_coated_80_1: [0.90, 0.90, 0.84, 0.60, 0.42, 0.30],
+        A5_coated_80_4: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72],
+        A5_offset_80_4: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72],
+        A5_coated_100_1: [0.90, 0.90, 0.84, 0.60, 0.43, 0.32],
+        A5_coated_100_4: [2.52, 2.52, 2.40, 2.06, 1.36, 0.75],
+        A5_coated_120_4: [2.52, 2.52, 2.40, 2.09, 1.39, 0.79],
+        A4_offset_120_1: [1.80, 1.80, 1.68, 1.20, 0.86, 0.64],
+        A4_coated_80_1: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60],
+        A4_coated_80_4: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44],
+        A4_offset_80_4: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44],
+        A4_coated_100_1: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60],
+        A4_coated_100_4: [5.04, 5.04, 4.80, 4.08, 2.69, 1.48],
+        A4_coated_120_4: [5.04, 5.04, 4.80, 4.12, 2.72, 1.50]
+    }
+};
 
-        <div id="table-wrapper" class="table-scroll" hidden>
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th scope="col" style="width: 17%;">Назва позиції</th>
-                <th scope="col" style="width: 39%;">Повна інформація враховуючи розрахунок за одиницю</th>
-                <th scope="col" class="col-center" style="width: 7%;">Од. вим.</th>
-                <th scope="col" class="col-num" style="width: 10%;">Кількість (тираж)</th>
-                <th scope="col" class="col-num" style="width: 12%;">Ціна за одиницю (грн з ПДВ)</th>
-                <th scope="col" class="col-num" style="width: 13%;">Загальна вартість за тираж по позиції (грн з ПДВ)</th>
-                <th scope="col" class="col-center" style="width: 48px;"><span class="mono-label">Дії</span></th>
-              </tr>
-            </thead>
-            <tbody id="spec-tbody"></tbody>
-          </table>
-        </div>
+let items = [];
 
-        <!-- Totals under the table -->
-        <div class="totals-grid" aria-live="polite">
-          <div class="kpi-tile">
-            <span class="mono-label">Позицій у специфікації</span>
-            <span class="kpi-value" id="total-items-count">0</span>
-            <span class="kpi-sub">Усі позиції з урахуванням ПДВ</span>
-          </div>
+function getTierIndex(qty) {
+    if (qty <= 49) return 0;
+    if (qty <= 99) return 1;
+    if (qty <= 299) return 2;
+    if (qty <= 499) return 3;
+    if (qty <= 999) return 4;
+    return 5;
+}
 
-          <div class="kpi-tile">
-            <span class="mono-label">Загальний сукупний тираж усіх позицій</span>
-            <span class="kpi-value" id="total-print-run">0 шт.</span>
-            <span class="kpi-sub">Сума примірників по специфікації</span>
-          </div>
+function updateOptions() {
+    const format = document.getElementById('format').value;
+    const paperSelect = document.getElementById('blockPaper');
+    const colorSelect = document.getElementById('blockColor').value;
+    
+    paperSelect.innerHTML = '';
+    if (format === 'A5') {
+        paperSelect.innerHTML = `
+            <option value="coated_80">крейдований 80 г/м²</option>
+            <option value="offset_80">офсетний 80 г/м²</option>
+            <option value="coated_100">крейдований 100 г/м²</option>
+            <option value="coated_120">крейдований 120 г/м²</option>
+        `;
+    } else {
+        paperSelect.innerHTML = `
+            <option value="coated_80">крейдований 80 г/м²</option>
+            <option value="offset_80">офсетний 80 г/м²</option>
+            <option value="coated_100">крейдований 100 г/м²</option>
+            <option value="coated_120">крейдований 120 г/м²</option>
+            <option value="offset_120">офсетний 120 г/м²</option>
+        `;
+    }
+    calculateItem();
+}
 
-          <div class="kpi-tile is-primary-kpi" id="kpi-total-cost-tile">
-            <span class="mono-label">Підсумкова загальна вартість замовлення за Договором № 3463</span>
-            <span class="kpi-value" id="total-order-cost">0,00 ₴</span>
-            <span class="kpi-sub" id="budget-status-note">Граничний ліміт Договору № 3463: 5 000 000,00 ₴ з ПДВ</span>
-          </div>
-        </div>
-      </section>
-    </main>
+function calculateItem() {
+    const format = document.getElementById('format').value;
+    const finish = document.getElementById('coverFinish').value;
+    const paper = document.getElementById('blockPaper').value;
+    const color = document.getElementById('blockColor').value;
+    const pages = parseInt(document.getElementById('pageCount').value) || 0;
+    const binding = document.getElementById('binding').value;
+    const qty = parseInt(document.getElementById('quantity').value) || 0;
+    
+    const valDiv = document.getElementById('validationDiv');
+    valDiv.innerHTML = '';
 
-    <footer class="page-footer">
-      <span>Джерело розцінок: Додаток до протоколу № 47 · Заявка на закупівлю № 3463 від 20.10.2026</span>
-      <span>Умови оплати: 100% післяоплата · Ліміт угоди: 5 000 000,00 ₴ з ПДВ</span>
-    </footer>
-  </div>
+    // Validation for staple binding
+    if (binding === 'staple') {
+        let alerts = [];
+        if (pages % 4 !== 0) {
+            alerts.push(`<div class="alert-danger-custom">⚠️ <b>Помилка кратності:</b> При скріпленні на 2 скоби кількість сторінок внутрішнього блоку обов'язково має бути кратною 4 (наприклад: 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64). Поточна кількість: <b>${pages} ст.</b></div>`);
+        }
+        
+        const maxStaplePages = (paper.includes('80')) ? 64 : 48;
+        if (pages > maxStaplePages) {
+            alerts.push(`<div class="alert-warning-custom">⚠️ <b>Технологічне обмеження:</b> Обсяг у <b>${pages} сторінок</b> перевищує допустиму товщину корінця для 2 скоб при щільності ${paper.replace('_', ' ')} г/м² (макс. ${maxStaplePages} ст.). Рекомендовано обрати <b>КБС (клей)</b> або <b>пружину</b>.</div>`);
+        }
+        valDiv.innerHTML = alerts.join('');
+    }
 
-  <script>
-    // Pure session state (no localStorage / sessionStorage / persistence)
-    const CONTRACT_LIMIT_KOPIYKY = 500000000; // 5 000 000,00 UAH
+    if (qty <= 0 || pages <= 0) {
+        document.getElementById('unitPriceDisplay').innerText = '0,00 грн';
+        document.getElementById('totalPriceDisplay').innerText = '0,00 грн';
+        return { unitPrice: 0, totalPrice: 0 };
+    }
 
-    const TIERS = [
-      { id: 0, min: 1, max: 49, label: `1–49 шт.`, deliveryDays: 5 },
-      { id: 1, min: 50, max: 99, label: `50–99 шт.`, deliveryDays: 5 },
-      { id: 2, min: 100, max: 299, label: `100–299 шт.`, deliveryDays: 6 },
-      { id: 3, min: 300, max: 499, label: `300–499 шт.`, deliveryDays: 7 },
-      { id: 4, min: 500, max: 999, label: `500–999 шт.`, deliveryDays: 7 },
-      { id: 5, min: 1000, max: Infinity, label: `від 1 000 шт.`, deliveryDays: 8 }
-    ];
+    const tierIdx = getTierIndex(qty);
+    const coverPrice = TARIFFS.cover[format][finish][tierIdx];
+    const bindingPrice = TARIFFS.binding[binding][tierIdx];
 
-    // Section 1: Cover rates (UAH, VAT included) by format & lamination
-    const COVER_RATES = {
-      A5: {
-        none: { code: `1.1`, label: `без ламінації`, prices: [15.00, 12.00, 10.80, 9.60, 9.60, 6.72] },
-        matte: { code: `1.2`, label: `матова ламінація`, prices: [18.00, 15.00, 13.80, 12.60, 12.60, 7.80] },
-        glossy: { code: `1.3`, label: `глянцева ламінація`, prices: [18.00, 15.00, 13.80, 12.60, 12.60, 7.80] }
-      },
-      A4: {
-        none: { code: `1.4`, label: `без ламінації`, prices: [30.00, 24.00, 21.60, 19.20, 19.20, 7.80] },
-        matte: { code: `1.5`, label: `матова ламінація`, prices: [36.00, 30.00, 27.60, 25.20, 25.20, 9.84] },
-        glossy: { code: `1.6`, label: `глянцева ламінація`, prices: [36.00, 30.00, 27.60, 25.20, 25.20, 9.84] }
-      }
+    // Block page key
+    const colorCode = color === '4+4' ? '4' : '1';
+    let blockKey = `${format}_${paper}_${colorCode}`;
+    
+    let pagePrice = TARIFFS.block[blockKey] ? TARIFFS.block[blockKey][tierIdx] : 0;
+    if (!pagePrice) {
+        // fallback search
+        const fallbackKeys = Object.keys(TARIFFS.block);
+        const match = fallbackKeys.find(k => k.startsWith(`${format}_${paper}`));
+        if (match) pagePrice = TARIFFS.block[match][tierIdx];
+    }
+
+    const blockTotalPrice = pagePrice * pages;
+    const unitPrice = coverPrice + blockTotalPrice + bindingPrice;
+    const totalPrice = unitPrice * qty;
+
+    document.getElementById('unitPriceDisplay').innerText = unitPrice.toFixed(2).replace('.', ',') + ' грн';
+    document.getElementById('totalPriceDisplay').innerText = totalPrice.toFixed(2).replace('.', ',') + ' грн';
+
+    return {
+        unitPrice,
+        totalPrice,
+        coverPrice,
+        pagePrice,
+        blockTotalPrice,
+        bindingPrice,
+        format,
+        finish,
+        paper,
+        color,
+        pages,
+        binding,
+        qty
     };
+}
 
-    // Section 2: Inner block rates per 1 page (UAH, VAT included)
-    const BLOCK_PAPERS = {
-      A5: [
-        {
-          id: `coated_80`,
-          label: `Крейдований папір 80 г/м²`,
-          shortLabel: `крейдований папір 80 г/м²`,
-          colors: {
-            '1+1': { code: `2.1`, label: `1+1 (чорно-білий двосторонній)`, prices: [0.90, 0.90, 0.84, 0.60, 0.42, 0.30] },
-            '4+4': { code: `2.2`, label: `4+4 (повноколірний двосторонній)`, prices: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72] }
-          }
-        },
-        {
-          id: `offset_80`,
-          label: `Офсетний папір 80 г/м²`,
-          shortLabel: `офсетний папір 80 г/м²`,
-          colors: {
-            '4+4': { code: `2.3`, label: `4+4 (повноколірний двосторонній)`, prices: [2.52, 2.52, 2.40, 2.04, 1.32, 0.72] }
-          }
-        },
-        {
-          id: `coated_100`,
-          label: `Крейдований папір 100 г/м²`,
-          shortLabel: `крейдований папір 100 г/м²`,
-          colors: {
-            '1+1': { code: `2.4`, label: `1+1 (чорно-білий двосторонній)`, prices: [0.90, 0.90, 0.84, 0.60, 0.43, 0.32] },
-            '4+4': { code: `2.5`, label: `4+4 (повноколірний двосторонній)`, prices: [2.52, 2.52, 2.40, 2.06, 1.36, 0.75] }
-          }
-        },
-        {
-          id: `coated_120`,
-          label: `Крейдований папір 120 г/м²`,
-          shortLabel: `крейдований папір 120 г/м²`,
-          colors: {
-            '4+4': { code: `2.6`, label: `4+4 (повноколірний двосторонній)`, prices: [2.52, 2.52, 2.40, 2.09, 1.39, 0.79] }
-          }
-        }
-      ],
-      A4: [
-        {
-          id: `coated_80`,
-          label: `Крейдований папір 80 г/м²`,
-          shortLabel: `крейдований папір 80 г/м²`,
-          colors: {
-            '1+1': { code: `2.8`, label: `1+1 (чорно-білий двосторонній)`, prices: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60] },
-            '4+4': { code: `2.9`, label: `4+4 (повноколірний двосторонній)`, prices: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44] }
-          }
-        },
-        {
-          id: `offset_80`,
-          label: `Офсетний папір 80 г/м²`,
-          shortLabel: `офсетний папір 80 г/м²`,
-          colors: {
-            '4+4': { code: `2.10`, label: `4+4 (повноколірний двосторонній)`, prices: [5.04, 5.04, 4.80, 4.08, 2.64, 1.44] }
-          }
-        },
-        {
-          id: `coated_100`,
-          label: `Крейдований папір 100 г/м²`,
-          shortLabel: `крейдований папір 100 г/м²`,
-          colors: {
-            '1+1': { code: `2.11`, label: `1+1 (чорно-білий двосторонній)`, prices: [1.80, 1.80, 1.68, 1.20, 0.84, 0.60] },
-            '4+4': { code: `2.12`, label: `4+4 (повноколірний двосторонній)`, prices: [5.04, 5.04, 4.80, 4.08, 2.69, 1.48] }
-          }
-        },
-        {
-          id: `coated_120`,
-          label: `Крейдований папір 120 г/м²`,
-          shortLabel: `крейдований папір 120 г/м²`,
-          colors: {
-            '4+4': { code: `2.13`, label: `4+4 (повноколірний двосторонній)`, prices: [5.04, 5.04, 4.80, 4.12, 2.72, 1.50] }
-          }
-        },
-        {
-          id: `offset_120`,
-          label: `Офсетний папір 120 г/м²`,
-          shortLabel: `офсетний папір 120 г/м²`,
-          colors: {
-            '1+1': { code: `2.7`, label: `1+1 (чорно-білий двосторонній)`, prices: [1.80, 1.80, 1.68, 1.20, 0.86, 0.64] }
-          }
-        }
-      ]
-    };
-
-    // Section 3: Binding rates per 1 item (UAH, VAT included)
-    const BINDING_RATES = {
-      staples: { code: `3.1`, label: `2 металеві скоби`, prices: [0.24, 0.24, 0.24, 0.21, 0.21, 0.21] },
-      glue: { code: `3.2`, label: `клейове безшвейне скріплення (КБС)`, prices: [12.00, 10.80, 8.40, 7.80, 7.20, 7.08] },
-      metal_spring: { code: `3.3`, label: `металева пружина`, prices: [10.20, 10.20, 9.00, 9.00, 8.76, 8.76] },
-      plastic_spring: { code: `3.4`, label: `пластикова пружина`, prices: [10.20, 10.20, 9.00, 9.00, 8.76, 8.76] }
-    };
-
-    let currentFormat = `A5`;
-    let orderItems = [];
-    let nextItemUid = 1;
-    let resetArmTimer = null;
-
-    function toKopiyky(uah) {
-      return Math.round(uah * 100);
-    }
-
-    function formatMoney(kopiyky) {
-      const sign = kopiyky < 0 ? `-` : ``;
-      const abs = Math.abs(kopiyky);
-      const whole = Math.floor(abs / 100);
-      const cents = String(abs % 100).padStart(2, `0`);
-      const wholeStr = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ` `);
-      return `${sign}${wholeStr},${cents} ₴`;
-    }
-
-    function formatMoneyPlain(kopiyky) {
-      const abs = Math.abs(kopiyky);
-      const whole = Math.floor(abs / 100);
-      const cents = String(abs % 100).padStart(2, `0`);
-      const wholeStr = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ` `);
-      return `${wholeStr},${cents}`;
-    }
-
-    function formatInt(n) {
-      return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ` `);
-    }
-
-    function getTier(qty) {
-      for (let i = 0; i < TIERS.length; i += 1) {
-        if (qty >= TIERS[i].min && qty <= TIERS[i].max) {
-          return TIERS[i];
-        }
-      }
-      return TIERS[0];
-    }
-
-    function escapeHtml(text) {
-      return String(text)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`)
-        .replace(/'/g, `&#39;`);
-    }
-
-    function setFormat(fmt) {
-      currentFormat = fmt === `A4` ? `A4` : `A5`;
-      const btnA5 = document.getElementById(`btn-format-a5`);
-      const btnA4 = document.getElementById(`btn-format-a4`);
-      const helper = document.getElementById(`format-helper`);
-
-      if (btnA5) {
-        const active5 = currentFormat === `A5`;
-        btnA5.classList.toggle(`is-active`, active5);
-        btnA5.setAttribute(`aria-pressed`, String(active5));
-      }
-      if (btnA4) {
-        const active4 = currentFormat === `A4`;
-        btnA4.classList.toggle(`is-active`, active4);
-        btnA4.setAttribute(`aria-pressed`, String(active4));
-      }
-      if (helper) {
-        helper.textContent = currentFormat === `A5` ? `148 × 210 мм` : `210 × 297 мм`;
-      }
-
-      populateBlockPapers();
-      onParamsChange();
-    }
-
-    function populateBlockPapers() {
-      const paperSelect = document.getElementById(`select-block-paper`);
-      if (!paperSelect) return;
-
-      const prevPaper = paperSelect.value;
-      const list = BLOCK_PAPERS[currentFormat] || [];
-      paperSelect.innerHTML = ``;
-
-      for (let i = 0; i < list.length; i += 1) {
-        const opt = document.createElement(`option`);
-        opt.value = list[i].id;
-        opt.textContent = list[i].label;
-        paperSelect.appendChild(opt);
-      }
-
-      const hasPrev = list.some(function (p) { return p.id === prevPaper; });
-      paperSelect.value = hasPrev ? prevPaper : list[0].id;
-
-      populateBlockColors();
-    }
-
-    function populateBlockColors() {
-      const paperSelect = document.getElementById(`select-block-paper`);
-      const colorSelect = document.getElementById(`select-block-color`);
-      const colorHelper = document.getElementById(`block-color-helper`);
-      if (!paperSelect || !colorSelect) return;
-
-      const list = BLOCK_PAPERS[currentFormat] || [];
-      const selectedPaper = list.find(function (p) { return p.id === paperSelect.value; }) || list[0];
-      if (!selectedPaper) return;
-
-      const prevColor = colorSelect.value;
-      const colorKeys = Object.keys(selectedPaper.colors);
-      colorSelect.innerHTML = ``;
-
-      for (let i = 0; i < colorKeys.length; i += 1) {
-        const key = colorKeys[i];
-        const opt = document.createElement(`option`);
-        opt.value = key;
-        opt.textContent = selectedPaper.colors[key].label;
-        colorSelect.appendChild(opt);
-      }
-
-      if (colorKeys.indexOf(prevColor) !== -1) {
-        colorSelect.value = prevColor;
-      } else if (colorKeys.indexOf(`4+4`) !== -1) {
-        colorSelect.value = `4+4`;
-      } else {
-        colorSelect.value = colorKeys[0];
-      }
-
-      if (colorHelper) {
-        if (colorKeys.length === 1) {
-          colorHelper.textContent = `Для цього паперу у форматі ${currentFormat === `A5` ? `А5` : `А4`} Договором передбачено лише ${colorKeys[0]}`;
-        } else {
-          colorHelper.textContent = `Відповідно до Розділу 2 Договору`;
-        }
-      }
-    }
-
-    function onBlockPaperChange() {
-      populateBlockColors();
-      onParamsChange();
-    }
-
-    function clearTitleError() {
-      const input = document.getElementById(`input-title`);
-      const err = document.getElementById(`error-title`);
-      if (input) input.classList.remove(`is-invalid`);
-      if (err) err.textContent = ``;
-    }
-
-    function readValidatedNumericInputs() {
-      const qtyInput = document.getElementById(`input-quantity`);
-      const pagesInput = document.getElementById(`input-pages`);
-      const errQty = document.getElementById(`error-quantity`);
-      const errPages = document.getElementById(`error-pages`);
-
-      const rawQty = qtyInput ? Number(qtyInput.value) : NaN;
-      const rawPages = pagesInput ? Number(pagesInput.value) : NaN;
-
-      const qtyValid = Number.isInteger(rawQty) && rawQty >= 1;
-      const pagesValid = Number.isInteger(rawPages) && rawPages >= 1;
-
-      if (qtyInput) qtyInput.classList.toggle(`is-invalid`, !qtyValid);
-      if (errQty) {
-        errQty.textContent = qtyValid ? `` : `Вкажіть ціле число примірників (від 1 шт.).`;
-      }
-
-      if (pagesInput) pagesInput.classList.toggle(`is-invalid`, !pagesValid);
-      if (errPages) {
-        errPages.textContent = pagesValid ? `` : `Вкажіть точне ціле число сторінок (від 1 стор.).`;
-      }
-
-      return {
-        qtyValid: qtyValid,
-        pagesValid: pagesValid,
-        quantity: qtyValid ? rawQty : 0,
-        pages: pagesValid ? rawPages : 0
-      };
-    }
-
-    function computeCurrentQuote(quantity, pages) {
-      const coverDensityEl = document.getElementById(`select-cover-density`);
-      const coverColorEl = document.getElementById(`select-cover-color`);
-      const coverLamEl = document.getElementById(`select-cover-lamination`);
-      const blockPaperEl = document.getElementById(`select-block-paper`);
-      const blockColorEl = document.getElementById(`select-block-color`);
-      const bindingEl = document.getElementById(`select-binding`);
-
-      const tier = getTier(quantity >= 1 ? quantity : 1);
-      const lamKey = coverLamEl ? coverLamEl.value : `matte`;
-      const coverSpec = COVER_RATES[currentFormat][lamKey] || COVER_RATES[currentFormat].matte;
-      const coverRateK = toKopiyky(coverSpec.prices[tier.id]);
-
-      const paperList = BLOCK_PAPERS[currentFormat] || [];
-      const paperObj = paperList.find(function (p) { return p.id === (blockPaperEl ? blockPaperEl.value : ``); }) || paperList[0];
-      const colorKey = blockColorEl && paperObj.colors[blockColorEl.value] ? blockColorEl.value : Object.keys(paperObj.colors)[0];
-      const blockSpec = paperObj.colors[colorKey];
-      const pageRateK = toKopiyky(blockSpec.prices[tier.id]);
-      const blockTotalK = pageRateK * pages;
-
-      const bindKey = bindingEl ? bindingEl.value : `staples`;
-      const bindSpec = BINDING_RATES[bindKey] || BINDING_RATES.staples;
-      const bindRateK = toKopiyky(bindSpec.prices[tier.id]);
-
-      const unitK = coverRateK + blockTotalK + bindRateK;
-      const totalK = unitK * quantity;
-
-      return {
-        format: currentFormat,
-        formatLabel: currentFormat === `A5` ? `А5` : `А4`,
-        tier: tier,
-        coverDensity: coverDensityEl ? coverDensityEl.value : `крейдований картон 200 г/м²`,
-        coverColor: coverColorEl ? coverColorEl.value : `4+0 (повноколірний односторонній)`,
-        coverLamLabel: coverSpec.label,
-        coverCode: coverSpec.code,
-        coverRateK: coverRateK,
-        blockPaperShort: paperObj.shortLabel,
-        blockColorKey: colorKey,
-        blockColorLabel: blockSpec.label,
-        blockCode: blockSpec.code,
-        pageRateK: pageRateK,
-        pages: pages,
-        blockTotalK: blockTotalK,
-        bindingLabel: bindSpec.label,
-        bindingCode: bindSpec.code,
-        bindRateK: bindRateK,
-        bindKey: bindKey,
-        quantity: quantity,
-        unitK: unitK,
-        totalK: totalK
-      };
-    }
-
-    function onParamsChange() {
-      const nums = readValidatedNumericInputs();
-      const qtyHelper = document.getElementById(`quantity-helper`);
-      const coverRateHelper = document.getElementById(`cover-rate-helper`);
-      const bindingHelper = document.getElementById(`binding-helper`);
-      const pagesHelper = document.getElementById(`pages-helper`);
-      const liveUnitEl = document.getElementById(`live-unit-price`);
-      const liveTotalEl = document.getElementById(`live-total-price`);
-
-      if (!nums.qtyValid || !nums.pagesValid) {
-        if (qtyHelper && !nums.qtyValid) {
-          qtyHelper.textContent = `Очікується коректний тираж`;
-        }
-        if (liveUnitEl) liveUnitEl.textContent = `—`;
-        if (liveTotalEl) liveTotalEl.textContent = `—`;
+function addItem() {
+    const name = document.getElementById('itemName').value.trim();
+    if (!name) {
+        alert("Будь ласка, вкажіть назву позиції або закупівлі.");
         return;
-      }
-
-      const quote = computeCurrentQuote(nums.quantity, nums.pages);
-
-      if (qtyHelper) {
-        qtyHelper.textContent = `Діапазон: ${quote.tier.label} · Поставка: ${quote.tier.deliveryDays} к.д.`;
-      }
-      if (coverRateHelper) {
-        coverRateHelper.textContent = `Поз. ${quote.coverCode}: ${formatMoney(quote.coverRateK)} / шт.`;
-      }
-      if (bindingHelper) {
-        bindingHelper.textContent = `Поз. ${quote.bindingCode}: ${formatMoney(quote.bindRateK)} / шт.`;
-      }
-      if (pagesHelper) {
-        if (quote.bindKey === `staples` && quote.pages % 4 !== 0) {
-          pagesHelper.textContent = `Поз. ${quote.blockCode}: ${formatMoney(quote.pageRateK)} / стор. (для скоби зазвичай кратно 4)`;
-        } else {
-          pagesHelper.textContent = `Поз. ${quote.blockCode}: ${formatMoney(quote.pageRateK)} / стор.`;
-        }
-      }
-      if (liveUnitEl) {
-        liveUnitEl.textContent = formatMoney(quote.unitK);
-      }
-      if (liveTotalEl) {
-        liveTotalEl.textContent = formatMoney(quote.totalK);
-      }
     }
 
-    function handleAddItem(event) {
-      if (event) event.preventDefault();
+    const calc = calculateItem();
+    if (calc.unitPrice <= 0) return;
 
-      const titleInput = document.getElementById(`input-title`);
-      const errTitle = document.getElementById(`error-title`);
-      const titleVal = titleInput ? titleInput.value.trim() : ``;
+    const finishNames = { none: 'без ламінації', matt: 'матова ламінація', gloss: 'глянцева ламінація' };
+    const bindingNames = { staple: '2 металеві скоби', kbs: 'КБС (клей)', spring_metal: 'металева пружина', spring_plastic: 'пластикова пружина' };
+    const paperNames = { coated_80: 'крейдований 80 г/м²', offset_80: 'офсетний 80 г/м²', coated_100: 'крейдований 100 г/м²', coated_120: 'крейдований 120 г/м²', offset_120: 'офсетний 120 г/м²' };
 
-      const nums = readValidatedNumericInputs();
-      let hasError = false;
+    const detailText = `Формат: ${calc.format}. Обкладинка: крейдований картон 200 г/м² (${finishNames[calc.finish]}, ${calc.coverPrice.toFixed(2)} грн). Блок: ${calc.pages} ст. (${paperNames[calc.paper]}, ${calc.color}, ${calc.pagePrice.toFixed(2)} грн/ст. = ${calc.blockTotalPrice.toFixed(2)} грн). Скріплення: ${bindingNames[calc.binding]} (${calc.bindingPrice.toFixed(2)} грн). Розрахунок за 1 прим.: ${calc.coverPrice.toFixed(2)} + ${calc.blockTotalPrice.toFixed(2)} + ${calc.bindingPrice.toFixed(2)} = ${calc.unitPrice.toFixed(2)} грн з ПДВ.`;
 
-      if (!titleVal) {
-        if (titleInput) titleInput.classList.add(`is-invalid`);
-        if (errTitle) errTitle.textContent = `Введіть назву видання або позиції для специфікації.`;
-        hasError = true;
-      } else {
-        clearTitleError();
-      }
+    items.push({
+        id: Date.now(),
+        name: name,
+        detail: detailText,
+        unit: 'шт.',
+        qty: calc.qty,
+        unitPrice: calc.unitPrice,
+        totalPrice: calc.totalPrice
+    });
 
-      if (!nums.qtyValid || !nums.pagesValid) {
-        hasError = true;
-      }
+    document.getElementById('itemName').value = '';
+    renderTable();
+}
 
-      if (hasError) {
-        if (!titleVal && titleInput) titleInput.focus();
-        return false;
-      }
+function removeItem(id) {
+    items = items.filter(i => i.id !== id);
+    renderTable();
+}
 
-      const quote = computeCurrentQuote(nums.quantity, nums.pages);
-      const physicalDesc =
-        `Формат: ${quote.formatLabel}. ` +
-        `Обкладинка: ${quote.coverDensity}, друк ${quote.coverColor}, ${quote.coverLamLabel}. ` +
-        `Внутрішній блок: ${quote.pages} стор., ${quote.blockPaperShort}, друк ${quote.blockColorLabel}. ` +
-        `Скріплення: ${quote.bindingLabel}.`;
-
-      const mathDesc =
-        `Розрахунок за 1 шт. (діапазон ${quote.tier.label}, поставка ${quote.tier.deliveryDays} к.д.): ` +
-        `${formatMoney(quote.coverRateK)} (обкл., поз. ${quote.coverCode}) + ` +
-        `${formatMoney(quote.pageRateK)} × ${quote.pages} стор. = ${formatMoney(quote.blockTotalK)} (блок, поз. ${quote.blockCode}) + ` +
-        `${formatMoney(quote.bindRateK)} (скріпл., поз. ${quote.bindingCode}) = ` +
-        `${formatMoney(quote.unitK)}.`;
-
-      orderItems.push({
-        uid: nextItemUid++,
-        title: titleVal,
-        physicalDesc: physicalDesc,
-        mathDesc: mathDesc,
-        unitMeasure: `шт.`,
-        quantity: quote.quantity,
-        unitK: quote.unitK,
-        totalK: quote.totalK
-      });
-
-      if (titleInput) {
-        titleInput.value = ``;
-        titleInput.focus();
-      }
-
-      renderSpecification();
-      showStatus(`Позицію «${titleVal}» додано до специфікації замовлення.`, `success`);
-      return false;
+function clearAllItems() {
+    if (confirm("Очистити всі додані позиції?")) {
+        items = [];
+        renderTable();
     }
+}
 
-    function removeOrderItem(uid) {
-      orderItems = orderItems.filter(function (item) { return item.uid !== uid; });
-      renderSpecification();
-      hideCopyFallback();
-    }
+function renderTable() {
+    const tbody = document.getElementById('specTableBody');
+    const tfoot = document.getElementById('specTableFoot');
+    const btnCopy = document.getElementById('btnCopy');
+    const copyPreviewDiv = document.getElementById('copyPreviewDiv');
 
-    function renderSpecification() {
-      const emptyEl = document.getElementById(`empty-state`);
-      const tableWrap = document.getElementById(`table-wrapper`);
-      const tbody = document.getElementById(`spec-tbody`);
-      const countEl = document.getElementById(`total-items-count`);
-      const runEl = document.getElementById(`total-print-run`);
-      const costEl = document.getElementById(`total-order-cost`);
-      const costTile = document.getElementById(`kpi-total-cost-tile`);
-      const budgetNote = document.getElementById(`budget-status-note`);
-
-      if (!tbody) return;
-
-      const hasItems = orderItems.length > 0;
-      if (emptyEl) emptyEl.hidden = hasItems;
-      if (tableWrap) tableWrap.hidden = !hasItems;
-
-      tbody.innerHTML = ``;
-
-      let sumQty = 0;
-      let sumCostK = 0;
-
-      for (let i = 0; i < orderItems.length; i += 1) {
-        const item = orderItems[i];
-        sumQty += item.quantity;
-        sumCostK += item.totalK;
-
-        const tr = document.createElement(`tr`);
-        tr.innerHTML =
-          `<td>` +
-            `<span class="cell-pos-num">Позиція № ${i + 1}</span>` +
-            `<div class="cell-title">${escapeHtml(item.title)}</div>` +
-          `</td>` +
-          `<td>` +
-            `<div class="cell-specs-physical">${escapeHtml(item.physicalDesc)}</div>` +
-            `<div class="cell-specs-math">${escapeHtml(item.mathDesc)}</div>` +
-          `</td>` +
-          `<td class="col-center">${escapeHtml(item.unitMeasure)}</td>` +
-          `<td class="col-num">${formatInt(item.quantity)}</td>` +
-          `<td class="col-num">${formatMoney(item.unitK)}</td>` +
-          `<td class="col-num cell-total-strong">${formatMoney(item.totalK)}</td>` +
-          `<td class="col-center">` +
-            `<button type="button" class="btn-row-remove" aria-label="Видалити позицію ${escapeHtml(item.title)}" title="Видалити позицію" onclick="removeOrderItem(${item.uid})">` +
-              `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">` +
-                `<path d="M2.5 4.5h11M6 4.5V2.5h4v2M4.5 4.5l.7 9h5.6l.7-9"/>` +
-              `</svg>` +
-            `</button>` +
-          `</td>`;
-        tbody.appendChild(tr);
-      }
-
-      if (countEl) countEl.textContent = String(orderItems.length);
-      if (runEl) runEl.textContent = `${formatInt(sumQty)} шт.`;
-      if (costEl) costEl.textContent = formatMoney(sumCostK);
-
-      const overBudget = sumCostK > CONTRACT_LIMIT_KOPIYKY;
-      if (costTile) costTile.classList.toggle(`is-over-budget`, overBudget);
-      if (budgetNote) {
-        if (overBudget) {
-          budgetNote.classList.add(`is-error`);
-          budgetNote.textContent = `Увага: перевищено граничний ліміт Договору № 3463 (5 000 000,00 ₴)!`;
-        } else {
-          budgetNote.classList.remove(`is-error`);
-          const remainingK = CONTRACT_LIMIT_KOPIYKY - sumCostK;
-          budgetNote.textContent = `Залишок ліміту Договору № 3463: ${formatMoney(remainingK)}`;
-        }
-      }
-
-      disarmResetButton();
-    }
-
-    function buildSpecificationExportText() {
-      let sumQty = 0;
-      let sumCostK = 0;
-      const lines = [
-        `СПЕЦИФІКАЦІЯ ЗАМОВЛЕННЯ ЗА ДОГОВОРОМ № 3463`,
-        `Назва позиції\tПовна інформація враховуючи розрахунок за одиницю\tОд. вим.\tКількість (тираж)\tЦіна за одиницю (грн з ПДВ)\tЗагальна вартість за тираж по позиції (грн з ПДВ)`
-      ];
-
-      for (let i = 0; i < orderItems.length; i += 1) {
-        const item = orderItems[i];
-        sumQty += item.quantity;
-        sumCostK += item.totalK;
-        const fullInfo = `${item.physicalDesc} ${item.mathDesc}`.replace(/[\r\n\t]+/g, ` `);
-        const cleanTitle = item.title.replace(/[\r\n\t]+/g, ` `);
-        lines.push(
-          `${cleanTitle}\t${fullInfo}\t${item.unitMeasure}\t${item.quantity}\t${formatMoneyPlain(item.unitK)}\t${formatMoneyPlain(item.totalK)}`
-        );
-      }
-
-      lines.push(``);
-      lines.push(`Загальний сукупний тираж усіх позицій: ${formatInt(sumQty)} шт.`);
-      lines.push(`Підсумкова загальна вартість замовлення за Договором № 3463: ${formatMoneyPlain(sumCostK)} грн з ПДВ`);
-
-      return lines.join(`\n`);
-    }
-
-    function buildSpecificationHtmlTable() {
-      let sumQty = 0;
-      let sumCostK = 0;
-      let rows = ``;
-
-      for (let i = 0; i < orderItems.length; i += 1) {
-        const item = orderItems[i];
-        sumQty += item.quantity;
-        sumCostK += item.totalK;
-        rows +=
-          `<tr>` +
-            `<td>${escapeHtml(item.title)}</td>` +
-            `<td>${escapeHtml(item.physicalDesc)}<br>${escapeHtml(item.mathDesc)}</td>` +
-            `<td>${escapeHtml(item.unitMeasure)}</td>` +
-            `<td>${item.quantity}</td>` +
-            `<td>${formatMoneyPlain(item.unitK)}</td>` +
-            `<td>${formatMoneyPlain(item.totalK)}</td>` +
-          `</tr>`;
-      }
-
-      return (
-        `<table border="1" cellspacing="0" cellpadding="6">` +
-          `<thead><tr>` +
-            `<th>Назва позиції</th>` +
-            `<th>Повна інформація враховуючи розрахунок за одиницю</th>` +
-            `<th>Од. вим.</th>` +
-            `<th>Кількість (тираж)</th>` +
-            `<th>Ціна за одиницю (грн з ПДВ)</th>` +
-            `<th>Загальна вартість за тираж по позиції (грн з ПДВ)</th>` +
-          `</tr></thead>` +
-          `<tbody>${rows}</tbody>` +
-        `</table>` +
-        `<p><strong>Загальний сукупний тираж усіх позицій:</strong> ${formatInt(sumQty)} шт.<br>` +
-        `<strong>Підсумкова загальна вартість замовлення за Договором № 3463:</strong> ${formatMoneyPlain(sumCostK)} грн з ПДВ</p>`
-      );
-    }
-
-    function copySpecification() {
-      if (orderItems.length === 0) {
-        showStatus(`Специфікація порожня. Додайте хоча б одну позицію перед копіюванням.`, `warning`);
+    if (items.length === 0) {
+        tbody.innerHTML = `<tr id="emptyRow"><td colspan="8" class="text-center py-4 text-muted">Не додано жодної позиції. Заповніть форму вище та натисніть «Додати позицію».</td></tr>`;
+        tfoot.style.display = 'none';
+        btnCopy.disabled = true;
+        copyPreviewDiv.style.display = 'none';
         return;
-      }
-
-      const plainText = buildSpecificationExportText();
-      const htmlText = buildSpecificationHtmlTable();
-      hideCopyFallback();
-
-      if (navigator.clipboard && typeof navigator.clipboard.write === `function` && typeof ClipboardItem === `function`) {
-        try {
-          const item = new ClipboardItem({
-            'text/plain': new Blob([plainText], { type: `text/plain` }),
-            'text/html': new Blob([htmlText], { type: `text/html` })
-          });
-          navigator.clipboard.write([item]).then(function () {
-            showStatus(`Специфікацію (${orderItems.length} поз.) скопійовано до буфера обміну для заявки на закупівлю.`, `success`);
-          }).catch(function () {
-            fallbackCopyText(plainText);
-          });
-          return;
-        } catch (err) {
-          // Fall through to writeText / textarea fallback
-        }
-      }
-
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
-        navigator.clipboard.writeText(plainText).then(function () {
-          showStatus(`Специфікацію (${orderItems.length} поз.) скопійовано до буфера обміну для заявки на закупівлю.`, `success`);
-        }).catch(function () {
-          fallbackCopyText(plainText);
-        });
-      } else {
-        fallbackCopyText(plainText);
-      }
     }
 
-    function fallbackCopyText(text) {
-      const ta = document.createElement(`textarea`);
-      ta.value = text;
-      ta.setAttribute(`readonly`, ``);
-      ta.style.position = `fixed`;
-      ta.style.left = `-9999px`;
-      document.body.appendChild(ta);
-      ta.select();
-      let copied = false;
-      try {
-        copied = document.execCommand(`copy`);
-      } catch (err) {
-        copied = false;
-      }
-      document.body.removeChild(ta);
+    let html = '';
+    let grandQty = 0;
+    let grandSum = 0;
 
-      if (copied) {
-        showStatus(`Специфікацію (${orderItems.length} поз.) скопійовано до буфера обміну для заявки на закупівлю.`, `success`);
-      } else {
-        const box = document.getElementById(`copy-fallback-box`);
-        const boxTa = document.getElementById(`copy-fallback-textarea`);
-        if (box && boxTa) {
-          boxTa.value = text;
-          box.classList.add(`is-visible`);
-          boxTa.focus();
-          boxTa.select();
-        }
-        showStatus(`Автоматичний доступ до буфера обмежено. Скопіюйте підготовлений текст у полі нижче (Ctrl+C).`, `warning`);
-      }
-    }
+    items.forEach((item, index) => {
+        grandQty += item.qty;
+        grandSum += item.totalPrice;
 
-    function hideCopyFallback() {
-      const box = document.getElementById(`copy-fallback-box`);
-      if (box) box.classList.remove(`is-visible`);
-    }
+        html += `
+            <tr>
+                <td class="fw-bold text-center">${index + 1}</td>
+                <td class="fw-medium">${item.name}</td>
+                <td class="small text-secondary">${item.detail}</td>
+                <td class="text-center">${item.unit}</td>
+                <td class="text-end fw-medium">${item.qty.toLocaleString('uk-UA')}</td>
+                <td class="text-end">${item.unitPrice.toFixed(2).replace('.', ',')} грн</td>
+                <td class="text-end fw-bold">${item.totalPrice.toFixed(2).replace('.', ',')} грн</td>
+                <td class="text-center">
+                    <button class="btn btn-outline-danger btn-sm py-0 px-2" onclick="removeItem(${item.id})">×</button>
+                </td>
+            </tr>
+        `;
+    });
 
-    function disarmResetButton() {
-      const btn = document.getElementById(`btn-reset-all`);
-      if (!btn) return;
-      if (resetArmTimer) {
-        clearTimeout(resetArmTimer);
-        resetArmTimer = null;
-      }
-      btn.dataset.armed = `false`;
-      const span = btn.querySelector(`span`);
-      if (span) span.textContent = `Очистити все / Новий розрахунок`;
-    }
+    tbody.innerHTML = html;
+    tfoot.style.display = 'table-footer-group';
+    document.getElementById('totalQtySum').innerText = grandQty.toLocaleString('uk-UA') + ' шт.';
+    document.getElementById('totalGrandSum').innerText = grandSum.toFixed(2).replace('.', ',') + ' грн';
+    btnCopy.disabled = false;
+}
 
-    function handleResetAll(btn) {
-      if (!btn) return;
-      if (orderItems.length > 0 && btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        const span = btn.querySelector(`span`);
-        if (span) span.textContent = `Підтвердити очищення (${orderItems.length} поз.)?`;
-        resetArmTimer = setTimeout(disarmResetButton, 4000);
-        return;
-      }
+function copySpecification() {
+    if (items.length === 0) return;
 
-      orderItems = [];
-      nextItemUid = 1;
-      resetFormToDefaults();
-      renderSpecification();
-      hideCopyFallback();
-      disarmResetButton();
-      showStatus(`Усі позиції очищено. Розпочато новий розрахунок.`, `success`);
-    }
+    let totalQty = 0;
+    let grandSum = 0;
 
-    function resetFormToDefaults() {
-      const titleInput = document.getElementById(`input-title`);
-      const qtyInput = document.getElementById(`input-quantity`);
-      const pagesInput = document.getElementById(`input-pages`);
-      const coverDensity = document.getElementById(`select-cover-density`);
-      const coverColor = document.getElementById(`select-cover-color`);
-      const coverLam = document.getElementById(`select-cover-lamination`);
-      const binding = document.getElementById(`select-binding`);
+    let text = `СПЕЦИФІКАЦІЯ / РОЗРАХУНОК ВАРТОСТІ ЗАМОВЛЕННЯ\n`;
+    text += `до Заявки на закупівлю (Договір № 3463)\n`;
+    text += `--------------------------------------------------------------------------------------------------\n`;
+    text += `№1 (Назва позиції / ДК) | Повна інформація та розрахунок за одиницю | Од. вим. | Кількість | Ціна за од. (грн з ПДВ) | Загальна вартість (грн з ПДВ)\n`;
+    text += `--------------------------------------------------------------------------------------------------\n`;
 
-      if (titleInput) titleInput.value = ``;
-      clearTitleError();
-      if (qtyInput) qtyInput.value = `100`;
-      if (pagesInput) pagesInput.value = `32`;
-      if (coverDensity) coverDensity.selectedIndex = 0;
-      if (coverColor) coverColor.selectedIndex = 0;
-      if (coverLam) coverLam.value = `matte`;
-      if (binding) binding.value = `staples`;
+    items.forEach((item, idx) => {
+        totalQty += item.qty;
+        grandSum += item.totalPrice;
+        text += `${idx + 1}. ${item.name} | ${item.detail} | ${item.unit} | ${item.qty} | ${item.unitPrice.toFixed(2)} | ${item.totalPrice.toFixed(2)}\n`;
+    });
 
-      setFormat(`A5`);
-      const blockPaper = document.getElementById(`select-block-paper`);
-      if (blockPaper) blockPaper.value = `coated_80`;
-      populateBlockColors();
-      const blockColor = document.getElementById(`select-block-color`);
-      if (blockColor) blockColor.value = `4+4`;
-      onParamsChange();
-    }
+    text += `--------------------------------------------------------------------------------------------------\n`;
+    text += `РАЗОМ ПО ЗАМОВЛЕННЮ: ${items.length} позицій | Загальний тираж: ${totalQty} шт. | ЗАГАЛЬНА СУМА: ${grandSum.toFixed(2)} грн з ПДВ\n`;
 
-    function showStatus(msg, type) {
-      const strip = document.getElementById(`status-strip`);
-      const textEl = document.getElementById(`status-message`);
-      if (!strip || !textEl) return;
+    document.getElementById('copyBoxText').innerText = text;
+    document.getElementById('copyPreviewDiv').style.display = 'block';
 
-      strip.classList.remove(`is-success`, `is-error`, `is-warning`);
-      if (type === `success`) strip.classList.add(`is-success`);
-      if (type === `error`) strip.classList.add(`is-error`);
-      if (type === `warning`) strip.classList.add(`is-warning`);
+    navigator.clipboard.writeText(text).then(() => {
+        alert("Специфікацію скопійовано в буфер обміну!");
+    }).catch(() => {
+        alert("Текст специфікації згенеровано у блоці нижче (скопіюйте вручну).");
+    });
+}
 
-      textEl.textContent = msg;
-      strip.classList.add(`is-visible`);
-    }
-
-    function hideStatus() {
-      const strip = document.getElementById(`status-strip`);
-      if (strip) strip.classList.remove(`is-visible`);
-    }
-
-    // Initialize clean session on load
-    resetFormToDefaults();
-    renderSpecification();
-  </script>
+// Initial setup
+updateOptions();
+</script>
 </body>
 </html>
